@@ -1,0 +1,110 @@
+[
+  {
+    "id": "eda",
+    "title": {
+      "zh": "电子设计自动化",
+      "en": "Electronic Design Automation"
+    },
+    "description": {
+      "zh": "研究设计约束下的综合、布局与布线方法，关注结构、路径和实现开销之间的权衡。",
+      "en": "Study synthesis, placement, and routing under design constraints, with an emphasis on trade-offs in structure, interconnect, and implementation cost."
+    },
+    "topics": [
+      {
+        "zh": "物理设计",
+        "en": "Physical Design"
+      },
+      {
+        "zh": "布线优化",
+        "en": "Routing Optimization"
+      }
+    ]
+  },
+  {
+    "id": "microfluidics",
+    "title": {
+      "zh": "微流控生物芯片设计自动化",
+      "en": "Microfluidic Biochip Design Automation"
+    },
+    "description": {
+      "zh": "研究如何将芯片上的流体操作映射为可实现的布局、流体路径和阀门控制方案，主要面向连续流架构及全可编程阀阵列。",
+      "en": "Study how to map on-chip fluid operations to realizable layouts, fluid paths, and valve control, with a focus on continuous-flow architectures and fully programmable valve arrays."
+    },
+    "topics": [
+      {
+        "zh": "连续流微流控生物芯片",
+        "en": "Continuous-Flow Microfluidic Biochips"
+      },
+      {
+        "zh": "全可编程阀阵列生物芯片",
+        "en": "Fully Programmable Valve Array Biochips"
+      },
+      {
+        "zh": "高层综合",
+        "en": "High-Level Synthesis"
+      },
+      {
+        "zh": "架构综合",
+        "en": "Architectural Synthesis"
+      },
+      {
+        "zh": "布局与布线",
+        "en": "Placement and Routing"
+      },
+      {
+        "zh": "流体调度与清洗优化",
+        "en": "Fluid Scheduling and Wash Optimization"
+      },
+      {
+        "zh": "控制层设计",
+        "en": "Control-Layer Design"
+      },
+      {
+        "zh": "AI 驱动的设计自动化",
+        "en": "AI-Driven Design Automation"
+      }
+    ]
+  },
+  {
+    "id": "optimization",
+    "title": {
+      "zh": "计算智能与优化",
+      "en": "Computational Intelligence and Optimization"
+    },
+    "description": {
+      "zh": "研究面向布局、布线和应用映射等组合优化问题的求解方法，包括粒子群优化和混合启发式算法。",
+      "en": "Develop optimization methods for placement, routing, and application mapping, including particle swarm optimization and hybrid heuristics."
+    },
+    "topics": [
+      {
+        "zh": "粒子群优化",
+        "en": "Particle Swarm Optimization"
+      },
+      {
+        "zh": "组合优化",
+        "en": "Combinatorial Optimization"
+      }
+    ]
+  },
+  {
+    "id": "ai-eda",
+    "title": {
+      "zh": "人工智能辅助电子设计自动化",
+      "en": "AI for EDA"
+    },
+    "description": {
+      "zh": "探索人工智能方法如何辅助设计空间搜索、方案评价与优化。",
+      "en": "Explore how AI can support design-space exploration, candidate evaluation, and optimization."
+    },
+    "topics": [
+      {
+        "zh": "设计空间探索",
+        "en": "Design-Space Exploration"
+      },
+      {
+        "zh": "智能优化",
+        "en": "Intelligent Optimization"
+      }
+    ]
+  }
+]

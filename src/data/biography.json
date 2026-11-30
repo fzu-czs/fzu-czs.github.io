@@ -1,0 +1,69 @@
+[
+  {
+    "id": "fzu-lecturer",
+    "category": "employment",
+    "from": "2025-11",
+    "title": {
+      "zh": "讲师",
+      "en": "Lecturer"
+    },
+    "organization": {
+      "zh": "福州大学计算机与大数据学院",
+      "en": "Fuzhou University · School of Computer Science, Big Data and Software"
+    }
+  },
+  {
+    "id": "xmu-postdoc",
+    "category": "postdoc",
+    "from": "2023-07",
+    "to": "2025-07",
+    "title": {
+      "zh": "博士后",
+      "en": "Postdoctoral researcher"
+    },
+    "organization": {
+      "zh": "厦门大学信息学院",
+      "en": "School of Informatics, Xiamen University"
+    },
+    "detail": {
+      "zh": "信息与通信工程博士后科研流动站，合作导师沈志荣。",
+      "en": "Postdoctoral research in information and communication engineering with Zhirong Shen."
+    }
+  },
+  {
+    "id": "fzu-phd",
+    "category": "education",
+    "from": "2016-09",
+    "to": "2023-06",
+    "title": {
+      "zh": "计算机科学与技术博士",
+      "en": "Ph.D. in Computer Science and Technology"
+    },
+    "organization": {
+      "zh": "福州大学计算机与大数据学院",
+      "en": "Fuzhou University · School of Computer Science, Big Data and Software"
+    },
+    "detail": {
+      "zh": "硕博连读，导师刘耿耿、陈国龙。",
+      "en": "Integrated master's and doctoral studies, supervised by Genggeng Liu and Guolong Chen."
+    }
+  },
+  {
+    "id": "fzu-bachelor",
+    "category": "education",
+    "from": "2012-09",
+    "to": "2016-06",
+    "title": {
+      "zh": "计算机科学与技术学士",
+      "en": "Bachelor’s degree in Computer Science and Technology"
+    },
+    "organization": {
+      "zh": "福州大学计算机与大数据学院",
+      "en": "Fuzhou University · School of Computer Science, Big Data and Software"
+    },
+    "detail": {
+      "zh": "导师郭文忠。",
+      "en": "Supervised by Wenzhong Guo."
+    }
+  }
+]

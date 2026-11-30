@@ -1,0 +1,51 @@
+[
+  {
+    "id": "doctoral-academic-first",
+    "category": "scholarship",
+    "title": {
+      "zh": "福州大学博士研究生综合优秀学业奖学金一等奖",
+      "en": "First Prize, Doctoral Academic Excellence Scholarship, Fuzhou University"
+    }
+  },
+  {
+    "id": "fujian-cs-paper-2021",
+    "category": "research",
+    "year": 2021,
+    "title": {
+      "zh": "福建省计算机学会2021年学术年会论文二等奖",
+      "en": "Second Prize for a Paper, 2021 Annual Conference of the Fujian Computer Society"
+    }
+  },
+  {
+    "id": "doctoral-entry-award",
+    "category": "scholarship",
+    "title": {
+      "zh": "福州大学博士研究生优秀新生特等奖学金",
+      "en": "Special Prize, Outstanding Doctoral Entrant Scholarship, Fuzhou University"
+    }
+  },
+  {
+    "id": "doctoral-research-assistant",
+    "category": "scholarship",
+    "title": {
+      "zh": "福州大学博士研究生助研奖学金",
+      "en": "Doctoral Research Assistantship Scholarship, Fuzhou University"
+    }
+  },
+  {
+    "id": "doctoral-midterm",
+    "category": "scholarship",
+    "title": {
+      "zh": "福州大学博士研究生中期优秀学业奖学金",
+      "en": "Doctoral Mid-Program Academic Excellence Scholarship, Fuzhou University"
+    }
+  },
+  {
+    "id": "graduate-basketball",
+    "category": "campus",
+    "title": {
+      "zh": "福州大学研究生篮球比赛冠军",
+      "en": "Champion, Graduate Student Basketball Tournament, Fuzhou University"
+    }
+  }
+]

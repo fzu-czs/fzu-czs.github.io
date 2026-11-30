@@ -1,0 +1,84 @@
+[
+  {
+    "id": "distributed-storage-control",
+    "title": {
+      "zh": "分布式存储下微流控芯片应用映射与控制系统设计方法",
+      "en": "Application Mapping and Control-System Design for Microfluidic Chips with Distributed Storage"
+    },
+    "applicationNumber": "CN202111352665.5",
+    "patentNumber": "ZL202111352665.5",
+    "grantNumber": "CN114091386B",
+    "inventorRank": 2,
+    "inventors": [
+      "刘耿耿",
+      "陈志盛",
+      "黄兴",
+      "郭文忠",
+      "陈国龙"
+    ],
+    "status": "granted",
+    "grantDate": "2024-06-14",
+    "recordUrl": "https://patents.google.com/patent/CN114091386B/zh"
+  },
+  {
+    "id": "flow-port-routing",
+    "title": {
+      "zh": "考虑流端口数量约束下的微流控生物芯片流路径规划方法",
+      "en": "Flow-Path Planning for Microfluidic Biochips with a Flow-Port Count Constraint"
+    },
+    "applicationNumber": "CN202210833874.X",
+    "grantNumber": "CN115186620B",
+    "inventorRank": 2,
+    "status": "granted",
+    "grantDate": "2026-09-18",
+    "recordUrl": "https://eureka.patsnap.com/patent/CN115186620B",
+    "inventors": [
+      "刘耿耿",
+      "陈志盛",
+      "朱予涵",
+      "黄兴",
+      "郭文忠",
+      "陈国龙"
+    ]
+  },
+  {
+    "id": "capacity-aware-wash",
+    "title": {
+      "zh": "容量感知的连续微流控生物芯片清洗优化方法",
+      "en": "Capacity-Aware Wash Optimization for Continuous-Flow Microfluidic Biochips"
+    },
+    "applicationNumber": "CN202211415784.5",
+    "grantNumber": "CN115907251B",
+    "inventorRank": 2,
+    "status": "granted",
+    "grantDate": "2026-01-02",
+    "recordUrl": "https://eureka.patsnap.com/patent/CN115907251B",
+    "inventors": [
+      "刘耿耿",
+      "陈志盛",
+      "胡旭",
+      "黄兴",
+      "郭文忠",
+      "陈国龙"
+    ]
+  },
+  {
+    "id": "distributed-channel-mapping",
+    "title": {
+      "zh": "分布式通道存储下微流控生物芯片映射方法",
+      "en": "Application Mapping for Microfluidic Biochips with Distributed Channel Storage"
+    },
+    "applicationNumber": "CN202210874684.2",
+    "grantNumber": "CN115204100B",
+    "inventorRank": 3,
+    "inventors": [
+      "刘耿耿",
+      "胡旭",
+      "陈志盛",
+      "郭文忠"
+    ],
+    "status": "granted",
+    "grantDate": "2025-07-04",
+    "recordUrl": "https://patents.google.com/patent/CN115204100B/zh"
+  }
+]

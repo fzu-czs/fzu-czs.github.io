@@ -1,0 +1,85 @@
+[
+  {
+    "id": "date-2027-accepted",
+    "category": "acceptance",
+    "context": "DATE 2027",
+    "title": {
+      "zh": "SDFLS 获 DATE 2027 录用",
+      "en": "SDFLS accepted at DATE 2027"
+    },
+    "description": {
+      "zh": "面向连续流微流控生物芯片的可扩展双流层架构综合。",
+      "en": "Scalable dual-flow-layer architecture synthesis for continuous-flow microfluidic biochips."
+    },
+    "publicationId": "pan-2027-sdfls",
+    "featured": true
+  },
+  {
+    "id": "iccad-2026-accepted",
+    "category": "acceptance",
+    "context": "ICCAD 2026",
+    "title": {
+      "zh": "WA-COP 获 ICCAD 2026 录用",
+      "en": "WA-COP accepted at ICCAD 2026"
+    },
+    "description": {
+      "zh": "面向全可编程阀阵列生物芯片的模块布局与流体单元分配协同优化。",
+      "en": "Joint optimization of module placement and fluid-to-cell assignment for fully programmable valve array biochips."
+    },
+    "publicationId": "wang-2026-wa-cop",
+    "featured": true
+  },
+  {
+    "id": "dac-2026-papers",
+    "category": "publication",
+    "date": "2026",
+    "title": {
+      "zh": "两项合作成果发表于 DAC 2026",
+      "en": "Two co-authored papers published at DAC 2026"
+    },
+    "description": {
+      "zh": "研究涉及微流控协议保护，以及考虑压力路径干扰的时序驱动调度与布局。",
+      "en": "The papers address microfluidic protocol protection and timing-driven scheduling and placement under pressure-path interference."
+    },
+    "publicationId": "wang-2026-timing-placement",
+    "featured": true
+  },
+  {
+    "id": "intechopen-2026-chapter",
+    "category": "publication",
+    "date": "2026",
+    "title": {
+      "zh": "微流控生物芯片调度与清洗优化专著章节出版",
+      "en": "Book chapter on microfluidic biochip scheduling and wash optimization published"
+    },
+    "publicationId": "chen-2026-scheduling-wash"
+  },
+  {
+    "id": "national-key-project-start",
+    "category": "project",
+    "date": "2024-12",
+    "title": {
+      "zh": "国家重点研发计划青年科学家项目启动",
+      "en": "National Key R&D Program Young Scientists Project begins"
+    },
+    "description": {
+      "zh": "作为项目骨干参与可重构操作系统基础理论与关键技术研究。",
+      "en": "Key team member on the project on foundations and key technologies for reconfigurable operating systems."
+    },
+    "projectId": "2024YFB4504400"
+  },
+  {
+    "id": "postdoctoral-fund-start",
+    "category": "project",
+    "date": "2024-08",
+    "title": {
+      "zh": "中国博士后科学基金面上项目启动",
+      "en": "China Postdoctoral Science Foundation General Program project begins"
+    },
+    "description": {
+      "zh": "主持面向 FPVA 生物芯片的智能清洗优化研究。",
+      "en": "Principal investigator on intelligent wash optimization for FPVA biochips."
+    },
+    "projectId": "2024M751778"
+  }
+]

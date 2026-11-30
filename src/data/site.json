@@ -1,0 +1,49 @@
+{
+  "navigation": ["home", "biography", "research", "publications", "projects", "patents", "teaching", "students", "honors", "news", "contact"],
+  "pages": {
+    "home": {
+      "name": {"zh": "首页", "en": "Home"},
+      "description": {"zh": "陈志盛，福州大学计算机与大数据学院讲师。研究方向包括电子设计自动化、微流控生物芯片、计算智能与 AI for EDA。", "en": "Zhisheng Chen, Lecturer at Fuzhou University. Research in electronic design automation, microfluidic biochips, computational intelligence, and AI for EDA."}
+    },
+    "biography": {
+      "name": {"zh": "个人简介", "en": "Biography"},
+      "description": {"zh": "教育与任职经历", "en": "Education and academic appointments"}
+    },
+    "research": {
+      "name": {"zh": "研究方向", "en": "Research"},
+      "description": {"zh": "电子设计自动化、微流控生物芯片与智能优化", "en": "Electronic design automation, microfluidic biochips, and intelligent optimization"}
+    },
+    "publications": {
+      "name": {"zh": "学术成果", "en": "Publications"},
+      "description": {"zh": "期刊论文、会议论文与专著章节", "en": "Journal articles, conference papers, and book chapters"}
+    },
+    "projects": {
+      "name": {"zh": "科研项目", "en": "Projects"},
+      "description": {"zh": "主持及参与的科研项目", "en": "Research grants and collaborative projects"}
+    },
+    "patents": {
+      "name": {"zh": "发明专利", "en": "Patents"},
+      "description": {"zh": "微流控生物芯片设计相关发明专利", "en": "Invention patents related to microfluidic biochip design"}
+    },
+    "teaching": {
+      "name": {"zh": "教学工作", "en": "Teaching"},
+      "description": {"zh": "教学与课程咨询", "en": "Teaching and course inquiries"}
+    },
+    "students": {
+      "name": {"zh": "学生培养", "en": "Students"},
+      "description": {"zh": "研究指导、招生咨询与科研合作", "en": "Research supervision, prospective students, and collaboration"}
+    },
+    "honors": {
+      "name": {"zh": "荣誉奖励", "en": "Honors"},
+      "description": {"zh": "学术奖励、奖学金与校园荣誉", "en": "Research awards, scholarships, and campus honors"}
+    },
+    "news": {
+      "name": {"zh": "学术动态", "en": "News"},
+      "description": {"zh": "论文录用、成果发表与科研项目动态", "en": "Paper acceptances, publications, and research updates"}
+    },
+    "contact": {
+      "name": {"zh": "联系方式", "en": "Contact"},
+      "description": {"zh": "学术邮箱、机构与合作咨询", "en": "Academic email, affiliation, and research inquiries"}
+    }
+  }
+}

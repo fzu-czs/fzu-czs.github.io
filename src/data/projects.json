@@ -1,0 +1,56 @@
+[
+  {
+    "id": "2024M751778",
+    "title": {
+      "zh": "面向FPVA生物芯片的智能清洗优化研究",
+      "en": "Intelligent Wash Optimization for FPVA Biochips"
+    },
+    "sponsor": {
+      "zh": "中国博士后科学基金",
+      "en": "China Postdoctoral Science Foundation"
+    },
+    "type": {
+      "zh": "面上项目",
+      "en": "General Program"
+    },
+    "from": "2024-08",
+    "to": "2026-07",
+    "role": "lead"
+  },
+  {
+    "id": "2024YFB4504400",
+    "title": {
+      "zh": "可重构操作系统的基础理论与关键技术研究",
+      "en": "Foundations and Key Technologies for Reconfigurable Operating Systems"
+    },
+    "sponsor": {
+      "zh": "国家重点研发计划",
+      "en": "National Key R&D Program of China"
+    },
+    "type": {
+      "zh": "青年科学家项目",
+      "en": "Young Scientists Project"
+    },
+    "from": "2024-12",
+    "to": "2027-11",
+    "role": "key"
+  },
+  {
+    "id": "61877010",
+    "title": {
+      "zh": "先进Via-Pillar工艺下VLSI性能驱动多层布线算法研究",
+      "en": "Performance-Driven Multilayer VLSI Routing for Advanced Via-Pillar Processes"
+    },
+    "sponsor": {
+      "zh": "国家自然科学基金",
+      "en": "National Natural Science Foundation of China"
+    },
+    "type": {
+      "zh": "面上项目",
+      "en": "General Program"
+    },
+    "from": "2019-01",
+    "to": "2022-12",
+    "role": "participant"
+  }
+]

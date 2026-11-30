@@ -1,0 +1,75 @@
+{
+  "name": {
+    "zh": "陈志盛",
+    "en": "Zhisheng Chen"
+  },
+  "position": {
+    "zh": "讲师",
+    "en": "Lecturer"
+  },
+  "school": {
+    "zh": "计算机与大数据学院",
+    "en": "School of Computer Science, Big Data and Software"
+  },
+  "university": {
+    "zh": "福州大学",
+    "en": "Fuzhou University"
+  },
+  "schoolUrl": "https://ccds.fzu.edu.cn/",
+  "officialNameSource": "https://en.fzu.edu.cn/School.htm",
+  "email": "chenzhisheng@fzu.edu.cn",
+  "portrait": {
+    "path": "images/zhisheng-chen.webp",
+    "width": 307,
+    "height": 432
+  },
+  "headline": {
+    "zh": "微流控生物芯片的\n设计自动化",
+    "en": "Design automation for microfluidic biochips"
+  },
+  "bio": [
+    {
+      "zh": "我的研究围绕连续流微流控生物芯片与全可编程阀阵列展开，涵盖高层综合、架构综合、布局布线、流体调度、清洗优化与控制层设计。我也关注计算智能与人工智能方法在电子设计自动化中的应用。",
+      "en": "I study design automation for continuous-flow microfluidic biochips and fully programmable valve arrays. My work spans high-level and architectural synthesis, placement and routing, fluid scheduling, wash optimization, and control-layer design. I also study computational intelligence and AI methods for EDA."
+    },
+    {
+      "zh": "我于 2016 年和 2023 年分别获得福州大学计算机科学与技术学士和博士学位，随后在厦门大学信息学院从事博士后研究。现任福州大学计算机与大数据学院讲师。",
+      "en": "I received my bachelor's and doctoral degrees in computer science and technology from Fuzhou University in 2016 and 2023, respectively. I then conducted postdoctoral research at the School of Informatics, Xiamen University. I am now a lecturer at Fuzhou University."
+    }
+  ],
+  "collaboration": {
+    "zh": "欢迎就微流控生物芯片设计、计算智能和 AI for EDA 的科研合作通过邮件交流。",
+    "en": "For research collaboration in microfluidic biochip design, computational intelligence, or AI for EDA, please get in touch by email."
+  },
+  "teachingContact": {
+    "zh": "课程、实验与教学资源相关事宜请通过学术邮箱联系。",
+    "en": "For inquiries about courses, labs, or teaching materials, please get in touch by email."
+  },
+  "recruitment": {
+    "zh": "对微流控生物芯片设计、智能优化或 AI for EDA 感兴趣的同学，欢迎来信交流研究兴趣并咨询招生。",
+    "en": "Prospective students interested in microfluidic biochip design, intelligent optimization, or AI for EDA are welcome to email me about their research interests and admission inquiries."
+  },
+  "links": [
+    {
+      "label": {
+        "zh": "学院个人主页",
+        "en": "Faculty profile"
+      },
+      "url": "https://ccds.fzu.edu.cn/info/1207/11680.htm"
+    },
+    {
+      "label": {
+        "zh": "DBLP",
+        "en": "DBLP"
+      },
+      "url": "https://dblp.org/pid/241/1183-2.html"
+    },
+    {
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "url": "https://orcid.org/0000-0003-3626-8183"
+    }
+  ]
+}

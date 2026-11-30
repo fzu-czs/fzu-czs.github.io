@@ -1,0 +1,683 @@
+[
+  {
+    "id": "pan-2027-sdfls",
+    "year": 2027,
+    "venue": "DATE",
+    "venueName": "Proceedings of the Design, Automation and Test in Europe Conference",
+    "featured": true,
+    "title": "SDFLS: Scalable Dual-Flow-Layer Architecture Synthesis for Continuous-Flow Microfluidic Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Feng Pan",
+        "coFirst": true
+      },
+      {
+        "name": "Zhisheng Chen",
+        "coFirst": true
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Zhe Lin"
+      }
+    ],
+    "kind": "conference",
+    "status": "accepted",
+    "ccf": "B"
+  },
+  {
+    "id": "wang-2026-wa-cop",
+    "year": 2026,
+    "venue": "ICCAD",
+    "venueName": "Proceedings of the International Conference on Computer-Aided Design",
+    "featured": true,
+    "program": "https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v19.pdf",
+    "title": "WA-COP: Waste-Aware Co-Optimization of Module Placement and Fluid-to-Cell Assignment for Fully Programmable Valve Array Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Jingyi Wang"
+      },
+      {
+        "name": "Yuhan Zhu"
+      },
+      {
+        "name": "Ziyang Chen"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "conference",
+    "status": "accepted",
+    "ccf": "B"
+  },
+  {
+    "id": "liu-2026-odbp",
+    "year": 2026,
+    "venue": "DAC",
+    "venueName": "Proceedings of the 63rd ACM/IEEE Design Automation Conference",
+    "pages": "334:1–334:7",
+    "doi": "10.1145/3770743.3804277",
+    "featured": true,
+    "program": "https://63dac.conference-program.com/presentation/?id=RESEARCH2107&sess=sess121",
+    "title": "ODBP: Obfuscation Design Approach for Biochemical Protocols in Continuous-Flow Microfluidic Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Bowen Liu"
+      },
+      {
+        "name": "Yuhan Zhu"
+      },
+      {
+        "name": "Youlin Pan"
+      },
+      {
+        "name": "Ruping Zhou"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "ccf": "A",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "wang-2026-timing-placement",
+    "year": 2026,
+    "venue": "DAC",
+    "venueName": "Proceedings of the 63rd ACM/IEEE Design Automation Conference",
+    "pages": "339:1–339:7",
+    "doi": "10.1145/3770743.3804072",
+    "featured": true,
+    "program": "https://63dac.conference-program.com/presentation/?id=RESEARCH959&sess=sess121",
+    "title": "Timing-Driven Scheduling and Placement under Pressure-Path Interference for Fully Programmable Valve Array Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Jingyi Wang"
+      },
+      {
+        "name": "Yuhan Zhu"
+      },
+      {
+        "name": "Youlin Pan"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Zhiwen Yu"
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "ccf": "A",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "chen-2026-scheduling-wash",
+    "year": 2026,
+    "venue": "IntechOpen",
+    "venueName": "Scheduling in Computing – Foundations, Algorithms, and Emerging Applications",
+    "publisher": "IntechOpen",
+    "doi": "10.5772/intechopen.1014785",
+    "paper": "https://www.intechopen.com/online-first/1243288",
+    "title": "Scheduling and Wash Optimization for Flow-Based Microfluidic Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "chapter",
+    "status": "published"
+  },
+  {
+    "id": "chen-2024-capacity-wash",
+    "year": 2024,
+    "venue": "ACM TODAES",
+    "venueName": "ACM Transactions on Design Automation of Electronic Systems",
+    "volume": "29",
+    "issue": "4",
+    "pages": "1-28",
+    "doi": "10.1145/3659952",
+    "featured": true,
+    "title": "Capacity-aware Wash Optimization with Dynamic Fluid Scheduling and Channel Storage for Continuous-Flow Microfluidic Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Xu Hu"
+      },
+      {
+        "name": "Wenzhong Guo"
+      },
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Jiaxuan Wang"
+      },
+      {
+        "name": "Tsung-Yi Ho"
+      },
+      {
+        "name": "Xing Huang",
+        "corresponding": true
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "B",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "chen-2022-application-mapping",
+    "year": 2022,
+    "venue": "ACM TODAES",
+    "venueName": "ACM Transactions on Design Automation of Electronic Systems",
+    "volume": "28",
+    "issue": "2",
+    "pages": "1-30",
+    "doi": "10.1145/3564288",
+    "featured": true,
+    "issueYear": 2023,
+    "yearNote": {
+      "zh": "2022 年在线发表，2023 年编入第 28 卷第 2 期。",
+      "en": "Published online in 2022, with volume 28, issue 2 dated 2023."
+    },
+    "title": "Application mapping and Control-System Design for Microfluidic Biochips with Distributed Channel Storage",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Wenzhong Guo"
+      },
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Xing Huang",
+        "corresponding": true
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "B",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "chen-2019-physical-synthesis",
+    "year": 2019,
+    "venue": "DATE",
+    "venueName": "Proceedings of the Design, Automation and Test in Europe Conference",
+    "pages": "1525-1530",
+    "doi": "10.23919/DATE.2019.8715269",
+    "featured": true,
+    "title": "Physical Synthesis of Flow-Based Microfluidic Biochips Considering Distributed Channel Storage",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Xing Huang",
+        "corresponding": true
+      },
+      {
+        "name": "Wenzhong Guo"
+      },
+      {
+        "name": "Bing Li"
+      },
+      {
+        "name": "Tsung-Yi Ho"
+      },
+      {
+        "name": "Ulf Schlichtmann"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "ccf": "B",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "chen-2023-flow-path-planning",
+    "year": 2023,
+    "venue": "电子与信息学报",
+    "venueName": "电子与信息学报",
+    "volume": "45",
+    "issue": "9",
+    "pages": "3321-3330",
+    "doi": "10.11999/JEIT221168",
+    "paper": "https://jeit.ac.cn/cn/article/doi/10.11999/JEIT221168",
+    "title": "考虑流端口数量约束下的连续微流控生物芯片流路径规划算法",
+    "language": "zh-CN",
+    "authors": [
+      {
+        "name": "陈志盛"
+      },
+      {
+        "name": "朱予涵"
+      },
+      {
+        "name": "刘耿耿",
+        "corresponding": true
+      },
+      {
+        "name": "黄兴"
+      },
+      {
+        "name": "徐宁"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "T1"
+  },
+  {
+    "id": "chen-2025-sdclr",
+    "year": 2025,
+    "venue": "Integration",
+    "venueName": "Integration, the VLSI Journal",
+    "volume": "104",
+    "articleNumber": "102445",
+    "doi": "10.1016/j.vlsi.2025.102445",
+    "title": "SDCLR: Scalable Dual Control-Layer Routing for Continuous-Flow Microfluidic Biochips with Minimized Control Ports",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Hongjin Su"
+      },
+      {
+        "name": "Bohan Dong"
+      },
+      {
+        "name": "Genggeng Liu",
+        "corresponding": true
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "C",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "chen-2025-path-driven",
+    "year": 2025,
+    "venue": "Micromachines",
+    "venueName": "Micromachines",
+    "volume": "16",
+    "issue": "6",
+    "articleNumber": "625",
+    "doi": "10.3390/mi16060625",
+    "paper": "https://www.mdpi.com/2072-666X/16/6/625",
+    "title": "A Path-Driven Fluid Routing and Scheduling Method for Continuous-Flow Microfluidic Biochips with Delay Time Optimization",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Bowen Liu"
+      },
+      {
+        "name": "Hongjin Su"
+      },
+      {
+        "name": "Zhen Chen",
+        "corresponding": true
+      },
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "indexes": [
+      "SCI",
+      "JCR Q2"
+    ]
+  },
+  {
+    "id": "huang-2021-distributed-storage",
+    "year": 2021,
+    "venue": "IEEE TC",
+    "venueName": "IEEE Transactions on Computers",
+    "volume": "71",
+    "issue": "2",
+    "pages": "464-478",
+    "doi": "10.1109/TC.2021.3054689",
+    "featured": true,
+    "issueYear": 2022,
+    "yearNote": {
+      "zh": "2021 年在线发表，2022 年编入第 71 卷第 2 期。",
+      "en": "Published online in 2021, with volume 71, issue 2 dated 2022."
+    },
+    "title": "Flow-Based Microfluidic Biochips With Distributed Channel Storage: Synthesis, Physical Design, and Wash Optimization",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Xing Huang"
+      },
+      {
+        "name": "Wenzhong Guo",
+        "corresponding": true
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Bing Li"
+      },
+      {
+        "name": "Tsung-Yi Ho"
+      },
+      {
+        "name": "Ulf Schlichtmann"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "A",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "ma-2026-control-logic",
+    "year": 2026,
+    "venue": "GLSVLSI",
+    "venueName": "Proceedings of the Great Lakes Symposium on VLSI",
+    "pages": "271-277",
+    "doi": "10.1145/3787109.3815241",
+    "title": "Architectural Design of Control Logic for Continuous-Flow Microfluidic Biochips Considering Channel Straightness",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zuzhao Ma"
+      },
+      {
+        "name": "Huayang Cai"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "ccf": "C",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "su-2025-application-mapping",
+    "year": 2025,
+    "venue": "GLSVLSI",
+    "venueName": "Proceedings of the Great Lakes Symposium on VLSI",
+    "pages": "641-646",
+    "doi": "10.1145/3716368.3735209",
+    "title": "Application Mapping Method based on Particle Swarm Optimization for Continuous-Flow Microfluidic Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Hongjin Su"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Bowen Liu"
+      },
+      {
+        "name": "Zhen Chen"
+      },
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Xing Huang"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "ccf": "C",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "hu-2024-connection-pairs",
+    "year": 2024,
+    "venue": "Electronics",
+    "venueName": "Electronics",
+    "volume": "13",
+    "issue": "2",
+    "articleNumber": "247",
+    "doi": "10.3390/electronics13020247",
+    "paper": "https://www.mdpi.com/2079-9292/13/2/247",
+    "title": "Architectural Synthesis of Continuous-Flow Microfluidic Biochips with Connection Pair Optimization",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Xu Hu"
+      },
+      {
+        "name": "Zhen Chen"
+      },
+      {
+        "name": "Zhisheng Chen",
+        "corresponding": true
+      },
+      {
+        "name": "Genggeng Liu"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "indexes": [
+      "SCI",
+      "JCR Q2"
+    ]
+  },
+  {
+    "id": "liu-2022-biochip-review",
+    "year": 2022,
+    "venue": "Integration",
+    "venueName": "Integration, the VLSI Journal",
+    "volume": "82",
+    "pages": "48-66",
+    "doi": "10.1016/j.vlsi.2021.09.002",
+    "title": "Design automation for continuous-flow microfluidic biochips: A comprehensive review",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Hongbin Huang"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Hongxing Lin"
+      },
+      {
+        "name": "Hui Liu"
+      },
+      {
+        "name": "Xing Huang"
+      },
+      {
+        "name": "Wenzhong Guo"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "C",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "chen-2024-volume-management",
+    "year": 2024,
+    "venue": "ISQED",
+    "venueName": "Proceedings of the 2024 25th International Symposium on Quality Electronic Design",
+    "pages": "1-8",
+    "program": "https://www.isqed.org/English/Archives/2024/Technical_Sessions/accepted_rev4.html",
+    "title": "High-Level Synthesis for Microfluidic Biochips Considering Actual Volume Management and Channel Storage",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Zhengyang Chen"
+      },
+      {
+        "name": "Yuhan Zhu"
+      },
+      {
+        "name": "Zhen Chen"
+      },
+      {
+        "name": "Zhisheng Chen",
+        "corresponding": true
+      },
+      {
+        "name": "Genggeng Liu"
+      }
+    ],
+    "kind": "conference",
+    "status": "published",
+    "indexes": [
+      "EI"
+    ]
+  },
+  {
+    "id": "liu-2020-unified-smt",
+    "year": 2020,
+    "venue": "Soft Computing",
+    "venueName": "Soft Computing",
+    "doi": "10.1007/s00500-019-04165-2",
+    "title": "A Unified Algorithm Based on HTS and Self-Adapting PSO for the Construction of Octagonal and Rectilinear SMT",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Zhen Zhuang"
+      },
+      {
+        "name": "Wenzhong Guo"
+      },
+      {
+        "name": "Guolong Chen",
+        "corresponding": true
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "C",
+    "indexes": [
+      "SCI"
+    ]
+  },
+  {
+    "id": "liu-2018-adaptive-pso",
+    "year": 2018,
+    "venue": "模式识别与人工智能",
+    "venueName": "模式识别与人工智能",
+    "title": "基于自适应PSO和混合转换策略的X结构Steiner最小树算法",
+    "language": "zh-CN",
+    "authors": [
+      {
+        "name": "刘耿耿"
+      },
+      {
+        "name": "陈志盛"
+      },
+      {
+        "name": "郭文忠",
+        "corresponding": true
+      },
+      {
+        "name": "陈国龙"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "T2"
+  }
+]
