@@ -1,0 +1,36 @@
+---
+import { dateLabel } from '../lib/format'
+import { pageUrl } from '../lib/site'
+import type { Locale, NewsItem } from '../lib/types'
+import { newsCategories, ui } from '../lib/ui'
+
+interface Props {
+  items: NewsItem[]
+  locale: Locale
+  compact?: boolean
+}
+const { items, locale, compact = false } = Astro.props
+const labels = ui[locale]
+---
+<ol class:list={['news-list', { 'news-list-compact': compact }]} role="list">
+  {items.map(item => {
+    const href = item.publicationId
+      ? `${pageUrl(locale, 'publications')}#${item.publicationId}`
+      : item.projectId ? `${pageUrl(locale, 'projects')}#${item.projectId}` : item.link?.url
+    return (
+      <li id={compact ? undefined : item.id}>
+        <div class="news-stamp">
+          {item.date
+            ? <time datetime={item.date}>{dateLabel(item.date, locale)}</time>
+            : item.context ? <span>{item.context}</span> : null}
+        </div>
+        <div class="news-body">
+          {!compact && <span class="news-category">{newsCategories[item.category][locale]}</span>}
+          <h3>{compact && href ? <a href={href}>{item.title[locale]}</a> : item.title[locale]}</h3>
+          {item.description && <p>{item.description[locale]}</p>}
+          {!compact && href && <a class="text-link" href={href}>{item.publicationId ? labels.paperInfo : item.projectId ? labels.projectInfo : item.link?.label[locale]}</a>}
+        </div>
+      </li>
+    )
+  })}
+</ol>

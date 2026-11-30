@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro'
+import { profile } from '../lib/data'
+import type { Locale } from '../lib/types'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+---
+{profile.links.length > 0 && (
+  <ul class="profile-links" role="list">
+    {profile.links.map(link => <li><a href={link.url}>{link.label[locale]} <Icon name="external" size={13} /></a></li>)}
+  </ul>
+)}

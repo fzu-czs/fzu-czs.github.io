@@ -1,0 +1,11 @@
+---
+interface Props {
+  title: string
+  detail?: string
+}
+const { title, detail } = Astro.props
+---
+<header class="page-heading">
+  <h1>{title}</h1>
+  {detail && <p>{detail}</p>}
+</header>

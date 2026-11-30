@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro'
+import { profile } from '../lib/data'
+import { bibtex, ccfLabel, doiUrl } from '../lib/format'
+import { asset, pageUrl } from '../lib/site'
+import type { Locale, Publication } from '../lib/types'
+import { publicationKinds, publicationStatus, ui } from '../lib/ui'
+
+interface Props {
+  publication: Publication
+  locale: Locale
+  compact?: boolean
+}
+const { publication: p, locale, compact = false } = Astro.props
+const labels = ui[locale]
+const self = Object.values(profile.name)
+const details = [
+  p.volume ? (p.issue ? `${p.volume}(${p.issue})` : p.volume) : undefined,
+  p.pages || p.articleNumber,
+].filter(Boolean).join(', ')
+const filterText = [p.title, ...p.authors.map(author => author.name), ...self].join(' ')
+---
+<article class:list={['publication', { 'publication-compact': compact }]}
+  id={compact ? undefined : p.id}
+  data-publication={compact ? undefined : p.id}
+  data-title-authors={compact ? undefined : filterText}
+  data-year={compact ? undefined : p.year}
+  data-kind={compact ? undefined : p.kind}
+  data-venue={compact ? undefined : p.venue}
+  data-ccf={compact ? undefined : p.ccf ?? 'unspecified'}>
+  <div class="publication-meta">
+    <span class="venue-label" title={p.venueName}>{p.venue}</span>
+    <span class="publication-year">{p.year}</span>
+    {p.ccf && <span class="tag">{ccfLabel(p.ccf)}</span>}
+    {(!compact || p.status === 'accepted') && (
+      <span class:list={['tag', p.status === 'accepted' ? 'tag-accepted' : 'tag-neutral']}>{publicationStatus[p.status][locale]}</span>
+    )}
+    {!compact && <span class="publication-kind">{publicationKinds[p.kind][locale]}</span>}
+  </div>
+  <h3 lang={p.language}>
+    {compact ? <a href={`${pageUrl(locale, 'publications')}#${p.id}`}>{p.title}</a> : p.title}
+  </h3>
+  <p class="publication-authors" lang={p.language}>
+    {p.authors.map((author, index) => (
+      <Fragment>
+        {index > 0 && (p.language === 'zh-CN' ? '、' : ', ')}
+        {self.includes(author.name) ? <strong class="self-author">{author.name}</strong> : author.name}
+        {author.coFirst && <sup title={labels.coFirst} aria-label={labels.coFirst}>†</sup>}
+        {author.corresponding && <sup title={labels.corresponding} aria-label={labels.corresponding}>*</sup>}
+      </Fragment>
+    ))}
+  </p>
+  {!compact && (
+    <>
+      <p class="publication-venue" lang={p.language}>
+        <cite>{p.venueName}</cite>{p.publisher && ` · ${p.publisher}`}{details && ` · ${details}`}
+      </p>
+      {p.yearNote && <p class="publication-year-note">{p.yearNote[locale]}</p>}
+      <div class="publication-actions">
+        {p.doi && <a class="action-link" href={doiUrl(p.doi)}>DOI</a>}
+        {p.paper && <a class="action-link" href={p.paper}>{labels.paper}</a>}
+        {p.code && <a class="action-link" href={p.code}>Code</a>}
+        {p.program && <a class="action-link" href={p.program}>{labels.program}</a>}
+        <a class="action-link" href={asset(`bibtex/${p.id}.bib`)} download={`${p.id}.bib`}>BibTeX</a>
+        <button class="action-link" type="button" hidden data-copy-bib data-citation={bibtex(p)}
+                data-copy-success={labels.copied} data-copy-error={labels.copyError}>
+          <Icon name="copy" size={15} /> <span>{labels.copyBib}</span>
+        </button>
+        <span class="copy-status" role="status" data-copy-status></span>
+      </div>
+    </>
+  )}
+</article>

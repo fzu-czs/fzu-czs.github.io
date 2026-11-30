@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro'
+import { profile } from '../lib/data'
+import { alternateLocale, htmlLanguage, navigation, pageInfo, pageUrl } from '../lib/site'
+import type { Locale, Section } from '../lib/types'
+import { ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+  section: Section
+}
+const { locale, section } = Astro.props
+const alternate = alternateLocale(locale)
+const labels = ui[locale]
+---
+<a class="skip-link" href="#main-content">{labels.skip}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={pageUrl(locale, 'home')}>
+      <span class="brand-mark" aria-hidden="true">ZC</span>
+      <span class="brand-name">{profile.name[locale]}</span>
+    </a>
+    <nav class="desktop-nav" aria-label={labels.nav}>
+      {navigation.map(item => <a href={pageUrl(locale, item)} aria-current={section === item ? 'page' : undefined}>{pageInfo[item].name[locale]}</a>)}
+    </nav>
+    <div class="header-tools">
+      <a class="language-switch" href={pageUrl(alternate, section)} hreflang={htmlLanguage[alternate]} lang={htmlLanguage[alternate]} data-language-switch
+         aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}>{locale === 'zh' ? 'EN' : '中文'}</a>
+      <button class="icon-button theme-switch" type="button" data-theme-toggle data-light-label={labels.light} data-dark-label={labels.dark}
+              aria-label={labels.dark} title={labels.dark} hidden>
+        <span data-theme-icon="light"><Icon name="sun" /></span>
+        <span data-theme-icon="dark"><Icon name="moon" /></span>
+      </button>
+      <details class="mobile-nav" data-mobile-nav>
+        <summary class="icon-button" aria-label={labels.menu} title={labels.menu}><Icon name="menu" /></summary>
+        <nav class="mobile-panel" aria-label={labels.nav}>
+          {navigation.map(item => <a href={pageUrl(locale, item)} aria-current={section === item ? 'page' : undefined}>{pageInfo[item].name[locale]}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

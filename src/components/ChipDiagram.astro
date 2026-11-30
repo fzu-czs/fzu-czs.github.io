@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../lib/types'
+import { ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const labels = ui[locale]
+const columns = 8
+const rows = 5
+const turns = [[0, 2], [2, 2], [2, 1], [4, 1], [4, 3], [6, 3], [6, 2], [7, 2]]
+const path = turns.slice(1).map(([endX, endY], i) => {
+  const [startX, startY] = turns[i]
+  return { x: Math.min(startX, endX), y: Math.min(startY, endY), dx: Math.abs(endX - startX), dy: Math.abs(endY - startY) }
+})
+const isActive = (x: number, y: number) => path.some(line => x >= line.x && x <= line.x + line.dx && y >= line.y && y <= line.y + line.dy)
+---
+<figure class="chip-figure">
+  <div class="chip-shell" role="img" aria-label={labels.researchAlt}>
+    <div class="chip-array">
+      {path.map(line => <span class:list={['chip-line', { 'chip-line-vertical': line.dy > 0 }]} style={`--x:${line.x};--y:${line.y};--span:${line.dx || line.dy}`}></span>)}
+      {Array.from({length: columns * rows}, (_, i) => {
+        const x = i % columns
+        const y = Math.floor(i / columns)
+        return <i class:list={['chip-point', { 'chip-point-active': isActive(x, y) }]} style={`--x:${x};--y:${y}`}></i>
+      })}
+      <i class="chip-port chip-port-in"></i>
+      <i class="chip-port chip-port-out"></i>
+    </div>
+  </div>
+  <figcaption>{labels.researchCaption}</figcaption>
+</figure>
