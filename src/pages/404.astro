@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import PageHeading from '../components/PageHeading.astro'
+import { pageUrl } from '../lib/site'
+---
+<SiteLayout locale="zh" section="home" notFound>
+  <div class="container page-content">
+    <PageHeading title="找不到页面" detail="The requested page could not be found." />
+    <a class="button button-primary" href={pageUrl('zh', 'home')}>返回首页</a>
+    <a class="button button-secondary" href={pageUrl('en', 'home')} lang="en">English homepage</a>
+  </div>
+</SiteLayout>

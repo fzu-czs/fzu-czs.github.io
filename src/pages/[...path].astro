@@ -1,0 +1,34 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Biography from '../views/Biography.astro'
+import Home from '../views/Home.astro'
+import News from '../views/News.astro'
+import People from '../views/People.astro'
+import Publications from '../views/Publications.astro'
+import Records from '../views/Records.astro'
+import Research from '../views/Research.astro'
+import { pageRoutes } from '../lib/site'
+import type { Locale, Section } from '../lib/types'
+
+export function getStaticPaths() {
+  return pageRoutes.map(({ locale, section, path }) => ({
+    params: { path: path || undefined },
+    props: { locale, section },
+  }))
+}
+
+interface Props {
+  locale: Locale
+  section: Section
+}
+const { locale, section } = Astro.props
+---
+<SiteLayout locale={locale} section={section}>
+  {section === 'home' && <Home locale={locale} />}
+  {section === 'biography' && <Biography locale={locale} />}
+  {section === 'research' && <Research locale={locale} />}
+  {section === 'publications' && <Publications locale={locale} />}
+  {(section === 'projects' || section === 'patents' || section === 'honors') && <Records locale={locale} section={section} />}
+  {(section === 'teaching' || section === 'students' || section === 'contact') && <People locale={locale} section={section} />}
+  {section === 'news' && <News locale={locale} />}
+</SiteLayout>
