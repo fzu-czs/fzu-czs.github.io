@@ -1,0 +1,40 @@
+---
+import PageHeading from '../components/PageHeading.astro'
+import { biography, profile } from '../lib/data'
+import { dateRange } from '../lib/format'
+import { pageInfo } from '../lib/site'
+import type { Locale } from '../lib/types'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const page = pageInfo.biography
+const experience = biography.filter(item => item.category !== 'service').sort((a, b) => b.from.localeCompare(a.from))
+const service = biography.filter(item => item.category === 'service').sort((a, b) => b.from.localeCompare(a.from))
+const timelines = [{ label: page.description[locale], items: experience },
+  { label: locale === 'zh' ? '学术任职与服务' : 'Academic service', items: service }]
+---
+<div class="container page-content">
+  <PageHeading title={page.name[locale]} />
+  <div class="intro-copy">
+    {profile.bio.map(paragraph => <p>{paragraph[locale]}</p>)}
+  </div>
+  {timelines.filter(timeline => timeline.items.length > 0).map(timeline => (
+    <section class="content-block">
+      <h2>{timeline.label}</h2>
+      <ol class="experience-list" role="list">
+        {timeline.items.map(item => (
+          <li id={item.id}>
+            <p class="date-label">{dateRange(item.from, item.to, locale)}</p>
+            <div>
+              <h3>{item.title[locale]}</h3>
+              <p class="organization">{item.organization[locale]}</p>
+              {item.detail && <p>{item.detail[locale]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>

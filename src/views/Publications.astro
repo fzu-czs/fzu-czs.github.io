@@ -1,0 +1,74 @@
+---
+import Icon from '../components/Icon.astro'
+import PageHeading from '../components/PageHeading.astro'
+import PublicationRow from '../components/PublicationRow.astro'
+import { publications } from '../lib/data'
+import { ccfLabel } from '../lib/format'
+import { pageInfo } from '../lib/site'
+import type { Locale, Publication } from '../lib/types'
+import { publicationKinds, ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const labels = ui[locale]
+const page = pageInfo.publications
+const years = Array.from(new Set(publications.map(p => p.year)))
+const venues = Array.from(new Set(publications.map(p => p.venue))).sort((a, b) => a.localeCompare(b, locale))
+const ranks = (['A', 'B', 'C', 'T1', 'T2'] as const).filter(rank => publications.some(p => p.ccf === rank))
+const kinds = (Object.keys(publicationKinds) as Publication['kind'][]).filter(kind => publications.some(p => p.kind === kind))
+---
+<div class="container page-content" data-publications>
+  <PageHeading title={page.name[locale]} detail={page.description[locale]} />
+  <form class="publication-filters" data-publication-filters aria-label={locale === 'zh' ? '学术成果筛选' : 'Publication filters'} hidden>
+    <label class="filter-search">
+      <span>{labels.search}</span>
+      <span class="search-input">
+        <Icon name="search" size={20} />
+        <input type="search" name="q" placeholder={labels.searchHint} autocomplete="off" />
+      </span>
+    </label>
+    <div class="filter-selects">
+      <label>
+        <span>{labels.year}</span>
+        <select name="year"><option value="">{labels.all}</option>{years.map(year => <option value={year}>{year}</option>)}</select>
+      </label>
+      <label>
+        <span>{labels.type}</span>
+        <select name="kind"><option value="">{labels.all}</option>{kinds.map(kind => <option value={kind}>{publicationKinds[kind][locale]}</option>)}</select>
+      </label>
+      <label>
+        <span>{labels.venue}</span>
+        <select name="venue"><option value="">{labels.all}</option>{venues.map(venue => <option value={venue}>{venue}</option>)}</select>
+      </label>
+      <label>
+        <span>{labels.rank}</span>
+        <select name="ccf">
+          <option value="">{labels.all}</option>
+          {ranks.map(rank => <option value={rank}>{ccfLabel(rank)}</option>)}
+          {publications.some(p => !p.ccf) && <option value="unspecified">{labels.unknown}</option>}
+        </select>
+      </label>
+    </div>
+    <div class="filter-feedback">
+      <output data-result-count aria-live="polite"></output>
+      <button class="text-link" type="reset">{labels.clear}</button>
+    </div>
+  </form>
+  <div class="publication-list" aria-label={page.name[locale]}>
+    <p class="caption author-legend">{labels.authorNote}</p>
+    <p data-no-publications class="empty-results" hidden>{labels.noResults}</p>
+    {years.map(year => (
+      <section class="publication-group" data-publication-group aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`}>{year}</h2>
+        <div>
+          {publications.filter(p => p.year === year).map(publication => <PublicationRow publication={publication} locale={locale} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  import '../scripts/publications'
+</script>

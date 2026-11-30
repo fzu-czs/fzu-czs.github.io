@@ -1,0 +1,98 @@
+---
+import ChipDiagram from '../components/ChipDiagram.astro'
+import Icon from '../components/Icon.astro'
+import NewsList from '../components/NewsList.astro'
+import ProfileLinks from '../components/ProfileLinks.astro'
+import PublicationRow from '../components/PublicationRow.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import { news, profile, publications, research } from '../lib/data'
+import { alternateLocale, asset, emailLink, htmlLanguage, pageInfo, pageUrl } from '../lib/site'
+import type { Locale } from '../lib/types'
+import { ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const other = alternateLocale(locale)
+const labels = ui[locale]
+const headline = profile.headline[locale].split('\n')
+const selected = publications.filter(p => p.featured)
+const recent = news.filter(item => item.featured)
+---
+<div class="home-top">
+  <div class="container hero">
+    <aside class="profile-card" aria-labelledby="profile-name">
+      <img class="portrait" src={asset(profile.portrait.path)} width={profile.portrait.width}
+           height={profile.portrait.height} alt={profile.name[locale]} fetchpriority="high" decoding="async" />
+      <h1 id="profile-name">{profile.name[locale]}</h1>
+      <p class="alternate-name" lang={htmlLanguage[other]}>{profile.name[other]}</p>
+      <p class="profile-position">{profile.position[locale]}</p>
+      <p class="profile-affiliation">
+        <strong>{profile.university[locale]}</strong>
+        <a href={profile.schoolUrl}>{profile.school[locale]}</a>
+      </p>
+      <a class="email-link" href={emailLink(profile.email)}><Icon name="mail" size={17} />{profile.email}</a>
+      <ProfileLinks locale={locale} />
+    </aside>
+    <section class="hero-research" aria-labelledby="hero-title">
+      <p class="eyebrow"><span aria-hidden="true"></span>{labels.writtenTitle}</p>
+      <h2 id="hero-title">
+        {headline.length === 1 ? headline[0] : headline.map((part, index) => (
+          <Fragment>{index > 0 && <wbr />}<span class="headline-part">{part}</span></Fragment>
+        ))}
+      </h2>
+      {profile.bio.map((paragraph, index) => <p class:list={['hero-bio', {'hero-bio-secondary': index > 0}]}>{paragraph[locale]}</p>)}
+      <div class="hero-actions">
+        <a class="button button-primary" href={pageUrl(locale, 'publications')}>{pageInfo.publications.name[locale]}</a>
+        <a class="button button-secondary" href={pageUrl(locale, 'biography')}>{labels.readBio}</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="container home-sections">
+  <section class="home-section" aria-labelledby="home-research">
+    <SectionHeading title={pageInfo.research.name[locale]} href={pageUrl(locale, 'research')} label={labels.browseResearch} id="home-research" />
+    <ul class="research-teasers" role="list">
+      {research.map(area => (
+        <li>
+          <a href={`${pageUrl(locale, 'research')}#${area.id}`}>
+            <span class="research-icon"><Icon name={area.id as 'eda' | 'microfluidics' | 'optimization' | 'ai-eda'} size={23} /></span>
+            <span>{area.title[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="home-columns">
+    {selected.length > 0 && (
+      <section class="home-section" aria-labelledby="home-selected">
+        <SectionHeading title={labels.selected} href={pageUrl(locale, 'publications')} label={labels.browsePublications} id="home-selected" />
+        <div class="selected-list">
+          {selected.map(publication => <PublicationRow publication={publication} locale={locale} compact />)}
+        </div>
+        {selected.some(p => p.authors.some(author => author.coFirst || author.corresponding)) && <p class="caption author-legend">{labels.authorNote}</p>}
+      </section>
+    )}
+    <aside class="home-side">
+      {recent.length > 0 && (
+        <section class="home-section" aria-labelledby="home-news">
+          <SectionHeading title={labels.latest} href={pageUrl(locale, 'news')} label={labels.browseNews} id="home-news" />
+          <NewsList items={recent} locale={locale} compact />
+        </section>
+      )}
+      <ChipDiagram locale={locale} />
+    </aside>
+  </div>
+
+  <section class="contact-band" aria-labelledby="home-contact">
+    <div>
+      <h2 id="home-contact">{labels.cooperation}</h2>
+      <p>{profile.collaboration[locale]}</p>
+      <p>{profile.recruitment[locale]}</p>
+    </div>
+    <a class="button button-primary" href={emailLink(profile.email)}><Icon name="mail" size={17} />{labels.email}</a>
+  </section>
+</div>

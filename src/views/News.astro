@@ -1,0 +1,33 @@
+---
+import NewsList from '../components/NewsList.astro'
+import PageHeading from '../components/PageHeading.astro'
+import { news } from '../lib/data'
+import { pageInfo } from '../lib/site'
+import type { Locale } from '../lib/types'
+import { ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const page = pageInfo.news
+const dated = news.filter(item => item.date).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+const undated = news.filter(item => !item.date)
+const headline = undated.every(item => item.category === 'acceptance')
+  ? ui[locale].acceptanceNews : locale === 'zh' ? '其他动态' : 'Other announcements'
+---
+<div class="container page-content">
+  <PageHeading title={page.name[locale]} detail={page.description[locale]} />
+  {undated.length > 0 && (
+    <section class="content-block news-block">
+      <h2>{headline}</h2>
+      <NewsList items={undated} locale={locale} />
+    </section>
+  )}
+  {dated.length > 0 && (
+    <section class="content-block news-block">
+      <h2>{locale === 'zh' ? '动态时间轴' : 'Timeline'}</h2>
+      <NewsList items={dated} locale={locale} />
+    </section>
+  )}
+</div>

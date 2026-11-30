@@ -1,0 +1,46 @@
+---
+import ChipDiagram from '../components/ChipDiagram.astro'
+import Icon from '../components/Icon.astro'
+import PageHeading from '../components/PageHeading.astro'
+import { research } from '../lib/data'
+import { pageInfo, pageUrl } from '../lib/site'
+import type { Locale } from '../lib/types'
+import { ui } from '../lib/ui'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const page = pageInfo.research
+const focus = research.find(area => area.id === 'microfluidics')
+const others = research.filter(area => area.id !== 'microfluidics')
+---
+<div class="container page-content">
+  <PageHeading title={page.name[locale]} detail={page.description[locale]} />
+  {focus && (
+    <section class="research-focus" id={focus.id} aria-labelledby="research-main">
+      <div class="research-focus-intro">
+        <div>
+          <span class="research-icon"><Icon name="microfluidics" size={23} /></span>
+          <h2 id="research-main">{focus.title[locale]}</h2>
+          <p>{focus.description[locale]}</p>
+          <a class="text-link" href={pageUrl(locale, 'publications')}>{ui[locale].browsePublications}</a>
+        </div>
+        <ChipDiagram locale={locale} />
+      </div>
+      <ul class="research-topics" role="list">
+        {focus.topics.map(topic => <li>{topic[locale]}</li>)}
+      </ul>
+    </section>
+  )}
+  <div class="research-grid">
+    {others.map(area => (
+      <section class="research-card" id={area.id}>
+        <span class="research-icon"><Icon name={area.id as 'eda' | 'optimization' | 'ai-eda'} size={23} /></span>
+        <h2>{area.title[locale]}</h2>
+        <p>{area.description[locale]}</p>
+        {area.topics.length > 0 && <ul class="topic-tags" role="list">{area.topics.map(topic => <li>{topic[locale]}</li>)}</ul>}
+      </section>
+    ))}
+  </div>
+</div>
