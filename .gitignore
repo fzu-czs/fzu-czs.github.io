@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.local
+*.log
+*.doc
+*.docx
+*.zip
+upload/
+private/
+.workspace/
+.DS_Store
