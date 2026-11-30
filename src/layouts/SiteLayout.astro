@@ -1,0 +1,101 @@
+---
+import Header from '../components/Header.astro'
+import { profile } from '../lib/data'
+import { absoluteUrl, alternateLocale, asset, emailLink, htmlLanguage, pageInfo, pageUrl } from '../lib/site'
+import type { Locale, Section } from '../lib/types'
+import { ui } from '../lib/ui'
+import '../styles/global.css'
+
+interface Props {
+  locale: Locale
+  section: Section
+  notFound?: boolean
+}
+const { locale, section, notFound = false } = Astro.props
+const other = alternateLocale(locale)
+const page = pageInfo[section]
+const name = profile.name[locale]
+const title = notFound
+  ? `404 · ${name}`
+  : section === 'home' ? locale === 'zh' ? `${name} · 学术主页` : `${name} · Academic Homepage` : `${page.name[locale]} · ${name}`
+const description = section === 'home' ? page.description[locale] : `${name} · ${page.description[locale]}`
+const canonical = absoluteUrl(pageUrl(locale, section), Astro.site)
+const shareImage = absoluteUrl(asset(profile.portrait.path), Astro.site)
+const structuredData = section === 'home' && !notFound ? {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  alternateName: profile.name[other],
+  jobTitle: profile.position[locale],
+  email: emailLink(profile.email),
+  url: canonical,
+  image: shareImage,
+  worksFor: {
+    '@type': 'Organization',
+    name: profile.school[locale],
+    url: profile.schoolUrl,
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: profile.university[locale] },
+  },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.university[locale] },
+  sameAs: profile.links.map(link => link.url),
+  knowsAbout: ['Electronic Design Automation', 'Microfluidic Biochips', 'Computational Intelligence', 'AI for EDA'],
+} : undefined
+---
+<!doctype html>
+<html lang={htmlLanguage[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    {!notFound && canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang={htmlLanguage[locale]} href={canonical} />
+        <link rel="alternate" hreflang={htmlLanguage[other]} href={absoluteUrl(pageUrl(other, section), Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={absoluteUrl(pageUrl('zh', section), Astro.site)} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={profile.name[locale]} />
+    <meta property="og:type" content={section === 'home' ? 'profile' : 'website'} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
+    {shareImage && (
+      <>
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:alt" content={name} />
+        <meta property="og:image:width" content={String(profile.portrait.width)} />
+        <meta property="og:image:height" content={String(profile.portrait.height)} />
+      </>
+    )}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('academic-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <Header locale={locale} section={section} />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a href={pageUrl(locale, 'home')} class="footer-name">{profile.name[locale]}</a>
+          <p>{profile.university[locale]}</p>
+        </div>
+        <a class="footer-email" href={emailLink(profile.email)} aria-label={`${ui[locale].email} ${profile.email}`}>{profile.email}</a>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site'
+    </script>
+  </body>
+</html>
