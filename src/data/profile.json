@@ -24,17 +24,17 @@
     "height": 432
   },
   "headline": {
-    "zh": "微流控生物芯片的\n设计自动化",
+    "zh": "微流控生物芯片\n设计自动化",
     "en": "Design automation for microfluidic biochips"
   },
   "bio": [
     {
-      "zh": "我的研究围绕连续流微流控生物芯片与全可编程阀阵列展开，涵盖高层综合、架构综合、布局布线、流体调度、清洗优化与控制层设计。我也关注计算智能与人工智能方法在电子设计自动化中的应用。",
-      "en": "I study design automation for continuous-flow microfluidic biochips and fully programmable valve arrays. My work spans high-level and architectural synthesis, placement and routing, fluid scheduling, wash optimization, and control-layer design. I also study computational intelligence and AI methods for EDA."
+      "zh": "我研究如何将生化实验流程映射到微流控生物芯片上，尤其关注流体调度与通道清洗的协同优化。我的研究面向连续流和全可编程阀阵列两类生物芯片，涵盖高层综合、架构综合、布局布线与控制层设计。我也探索计算智能与人工智能在电子设计自动化（EDA）中的应用。",
+      "en": "I study how to map biochemical protocols onto microfluidic biochips, with a focus on jointly optimizing fluid scheduling and channel washing. My work on continuous-flow and fully programmable valve array biochips spans high-level and architectural synthesis, placement and routing, and control-layer design. I also explore how computational intelligence and AI can support electronic design automation (EDA)."
     },
     {
-      "zh": "我于 2016 年和 2023 年分别获得福州大学计算机科学与技术学士和博士学位，随后在厦门大学信息学院从事博士后研究。现任福州大学计算机与大数据学院讲师。",
-      "en": "I received my bachelor's and doctoral degrees in computer science and technology from Fuzhou University in 2016 and 2023, respectively. I then conducted postdoctoral research at the School of Informatics, Xiamen University. I am now a lecturer at Fuzhou University."
+      "zh": "我现任福州大学计算机与大数据学院讲师。2016 年和 2023 年，我先后在福州大学获得计算机科学与技术专业的学士和博士学位，随后在厦门大学信息学院从事博士后研究。",
+      "en": "I am a lecturer in the School of Computer Science, Big Data and Software at Fuzhou University. I earned my bachelor's degree in 2016 and my PhD in 2023, both in computer science and technology at Fuzhou University. I then conducted postdoctoral research at the School of Informatics, Xiamen University."
     }
   ],
   "collaboration": {
