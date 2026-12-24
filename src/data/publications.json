@@ -1,5 +1,35 @@
 [
   {
+    "id": "liu-2027-parawash",
+    "year": 2027,
+    "venue": "ACM TODAES",
+    "venueName": "ACM Transactions on Design Automation of Electronic Systems",
+    "featured": true,
+    "title": "ParaWash: Parallel Multi-Buffer Washing Optimization for Multi-Port Fully Programmable Valve Array Biochips",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Genggeng Liu"
+      },
+      {
+        "name": "Xiong Du"
+      },
+      {
+        "name": "Jingyi Wang"
+      },
+      {
+        "name": "Yuhan Zhu"
+      },
+      {
+        "name": "Zhisheng Chen",
+        "corresponding": true
+      }
+    ],
+    "kind": "journal",
+    "status": "accepted",
+    "ccf": "B"
+  },
+  {
     "id": "pan-2027-sdfls",
     "year": 2027,
     "venue": "DATE",
