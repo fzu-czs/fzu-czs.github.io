@@ -1,5 +1,20 @@
 [
   {
+    "id": "todaes-parawash-accepted",
+    "category": "acceptance",
+    "context": "ACM TODAES",
+    "title": {
+      "zh": "ParaWash 获 ACM TODAES 录用",
+      "en": "ParaWash accepted by ACM TODAES"
+    },
+    "description": {
+      "zh": "这项研究关注如何在多端口全可编程阀阵列生物芯片上优化多种缓冲液的并行清洗过程。",
+      "en": "ParaWash optimizes parallel washing with multiple buffers on multi-port fully programmable valve array biochips."
+    },
+    "publicationId": "liu-2027-parawash",
+    "featured": true
+  },
+  {
     "id": "date-2027-accepted",
     "category": "acceptance",
     "context": "DATE 2027",
