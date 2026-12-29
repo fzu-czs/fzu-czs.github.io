@@ -1,11 +1,11 @@
 ---
-import ChipDiagram from '../components/ChipDiagram.astro'
+import { timeline, announcements } from '../components/updates'
 import Icon from '../components/Icon.astro'
 import NewsList from '../components/NewsList.astro'
 import ProfileLinks from '../components/ProfileLinks.astro'
 import PublicationRow from '../components/PublicationRow.astro'
 import SectionHeading from '../components/SectionHeading.astro'
-import { news, profile, publications, research } from '../lib/data'
+import { patents, projects, profile, publications, research } from '../lib/data'
 import { alternateLocale, asset, emailLink, htmlLanguage, pageInfo, pageUrl } from '../lib/site'
 import type { Locale } from '../lib/types'
 import { ui } from '../lib/ui'
@@ -18,7 +18,14 @@ const other = alternateLocale(locale)
 const labels = ui[locale]
 const headline = profile.headline[locale].split('\n')
 const selected = publications.filter(p => p.featured)
-const recent = news.filter(item => item.featured)
+const recent = [...announcements.filter(item => item.featured).slice(0, 3), ...timeline(locale).slice(0, 3)]
+const zh = locale === 'zh'
+const overview = [
+  [publications.filter(p => p.status === 'published').length, zh ? '已发表成果' : 'Published', pageUrl(locale, 'publications') + '?status=published'],
+  [publications.filter(p => p.status === 'accepted').length, zh ? '已录用论文' : 'Accepted', pageUrl(locale, 'publications') + '?status=accepted'],
+  [patents.filter(p => p.status === 'granted').length, zh ? '授权专利' : 'Patents granted', pageUrl(locale, 'patents')],
+  [projects.length, pageInfo.projects.name[locale], pageUrl(locale, 'projects')],
+] as const
 ---
 <div class="home-top">
   <div class="container hero">
@@ -34,38 +41,49 @@ const recent = news.filter(item => item.featured)
       </p>
       <a class="email-link" href={emailLink(profile.email)}><Icon name="mail" size={17} />{profile.email}</a>
       <ProfileLinks locale={locale} />
+      <a class="bio-link text-link" href={pageUrl(locale, 'biography')}>{labels.readBio} →</a>
     </aside>
     <section class="hero-research" aria-labelledby="hero-title">
-      <p class="eyebrow"><span aria-hidden="true"></span>{labels.writtenTitle}</p>
-      <h2 id="hero-title">
-        {headline.length === 1 ? headline[0] : headline.map((part, index) => (
-          <Fragment>{index > 0 && <wbr />}<span class="headline-part">{part}</span></Fragment>
-        ))}
-      </h2>
-      {profile.bio.map((paragraph, index) => <p class:list={['hero-bio', {'hero-bio-secondary': index > 0}]}>{paragraph[locale]}</p>)}
-      <div class="hero-actions">
-        <a class="button button-primary" href={pageUrl(locale, 'publications')}>{pageInfo.publications.name[locale]}</a>
-        <a class="button button-secondary" href={pageUrl(locale, 'biography')}>{labels.readBio}</a>
+      <div class="research-title">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span>{labels.writtenTitle}</p>
+          <h2 id="hero-title">
+            {headline.length === 1 ? headline[0] : headline.map((part, index) => (
+              <Fragment>{index > 0 && <wbr />}<span class="headline-part">{part}</span></Fragment>
+            ))}
+          </h2>
+        </div>
+        <svg class="valves" aria-hidden="true" viewBox="0 0 180 106" fill="none">
+          <defs>
+            <pattern id="array" width="22" height="22" patternUnits="userSpaceOnUse" x="13" y="9">
+              <path d="M0 11H22M11 0V22" stroke="var(--chip-grid)" stroke-width="1.1" />
+              <circle cx="11" cy="11" r="3.4" fill="var(--canvas)" stroke="var(--chip-node)" stroke-width="1.5" />
+            </pattern>
+          </defs>
+          <rect x="13" y="9" width="154" height="88" rx="6" fill="url(#array)" />
+          <g stroke="var(--accent)" stroke-width="3" stroke-linejoin="round">
+            <path d="M5 42H46V20H90V42H134V20H175"/>
+            {[[5,42],[46,42],[46,20],[68,20],[90,20],[90,42],[112,42],[134,42],[134,20],[156,20],[175,20],[24,42]].map(([x,y]) =>
+              <circle cx={x} cy={y} r="3.8" fill="var(--canvas)" />)}
+          </g>
+          <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M5 86H68V64H112V86H156V64H175" />
+            {[[5,86],[24,86],[46,86],[68,86],[68,64],[90,64],[112,64],[112,86],[134,86],[156,86],[156,64],[175,64]].map(([x,y]) =>
+              <circle cx={x} cy={y} r="3.8" fill="var(--canvas)" />)}
+          </g>
+        </svg>
       </div>
+      {profile.bio.map((paragraph, index) => <p class:list={['hero-bio', {'hero-bio-secondary': index > 0}]}>{paragraph[locale]}</p>)}
+      <nav class="overview" aria-label={zh ? '成果与项目概览' : 'Research at a glance'}>
+        {overview.map(([count, label, href]) => (
+          <a href={href}><strong>{count}</strong><span>{label}</span></a>
+        ))}
+      </nav>
     </section>
   </div>
 </div>
 
 <div class="container home-sections">
-  <section class="home-section" aria-labelledby="home-research">
-    <SectionHeading title={pageInfo.research.name[locale]} href={pageUrl(locale, 'research')} label={labels.browseResearch} id="home-research" />
-    <ul class="research-teasers" role="list">
-      {research.map(area => (
-        <li>
-          <a href={`${pageUrl(locale, 'research')}#${area.id}`}>
-            <span class="research-icon"><Icon name={area.id as 'eda' | 'microfluidics' | 'optimization' | 'ai-eda'} size={23} /></span>
-            <span>{area.title[locale]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <div class="home-columns">
     {selected.length > 0 && (
       <section class="home-section" aria-labelledby="home-selected">
@@ -83,9 +101,23 @@ const recent = news.filter(item => item.featured)
           <NewsList items={recent} locale={locale} compact />
         </section>
       )}
-      <ChipDiagram locale={locale} />
+
     </aside>
   </div>
+
+  <section class="home-section research-strip" aria-labelledby="home-research">
+    <SectionHeading title={pageInfo.research.name[locale]} href={pageUrl(locale, 'research')} label={labels.browseResearch} id="home-research" />
+    <ul class="research-teasers" role="list">
+      {research.map(area => (
+        <li>
+          <a href={`${pageUrl(locale, 'research')}#${area.id}`}>
+            <span class="research-icon"><Icon name={area.id as 'eda' | 'microfluidics' | 'optimization' | 'ai-eda'} size={23} /></span>
+            <span>{area.title[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="contact-band" aria-labelledby="home-contact">
     <div>
@@ -96,3 +128,47 @@ const recent = news.filter(item => item.featured)
     <a class="button button-primary" href={emailLink(profile.email)}><Icon name="mail" size={17} />{labels.email}</a>
   </section>
 </div>
+<style>
+  .hero { padding-block: 35px; }
+  .portrait { height: auto; width: 119px; }
+  .bio-link { display: inline-block; margin-top: 12px; font-size: .88rem; }
+  .research-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .valves { width: 20%; color: light-dark(#14847d, #68c9b9); }
+  .hero-bio { max-width: 44em; text-wrap: pretty; }
+  .overview {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid var(--line-strong);
+    margin-top: 23px; padding-top: 17px; max-width: 740px;
+  }
+  .overview a { display: grid; align-content: start; color: var(--muted); gap: 4px; font-size: .92rem; }
+  .overview a + a { border-left: 1px solid var(--line); padding-left: clamp(16px, 2.7vw, 44px); }
+  .overview strong { color: var(--primary); font-size: 1.95rem; font-weight: 660; line-height: 1.1; }
+  .overview a:hover span, .overview a:focus-visible span { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; }
+  .home-columns { margin-top: 0; }
+  .research-strip { margin-top: 36px; }
+  @media(min-width: 1020px) {
+    .hero { grid-template-columns: 273px minmax(0, 1fr); column-gap: clamp(36px,4.2vw,65px); }
+    .profile-card :global(.profile-links a) { padding-inline: 5px; font-size: .78rem; }
+  }
+  @media(max-width: 1150px) { .valves { display: none; } }
+  @media(max-width: 1000px) {
+    .overview a + a { padding-left: 10px; }
+    .overview a { font-size: .83rem; }
+  }
+  @media(max-width: 700px) {
+    .hero { padding-block: 23px; gap: 17px; }
+    .profile-card { position: relative; }
+    .home-columns { display: flex; flex-direction: column; }
+    .home-side { order: -1; }
+    .home-side :global(.news-list li:nth-child(n+5)) { display: none; }
+    .portrait { width: clamp(80px,25vw,119px); }
+    .bio-link { grid-column: 1 / -1; margin-top: 7px; justify-self: start; }
+    .overview { margin-top: 16px; padding-top: 14px; }
+    .overview strong { font-size: 1.55rem; }
+    .overview a { font-size: .8rem; line-height: 1.35; }
+  }
+  @media(max-width: 460px) {
+    .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 15px; }
+    .overview a:nth-child(3) { border: 0; padding: 0; }
+    .overview a { display: flex; gap: 6px; align-items: center; }
+  }
+</style>

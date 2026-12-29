@@ -1,7 +1,7 @@
 ---
 import NewsList from '../components/NewsList.astro'
 import PageHeading from '../components/PageHeading.astro'
-import { news } from '../lib/data'
+import { timeline, announcements as undated, categories } from '../components/updates'
 import { pageInfo } from '../lib/site'
 import type { Locale } from '../lib/types'
 import { ui } from '../lib/ui'
@@ -11,13 +11,20 @@ interface Props {
 }
 const { locale } = Astro.props
 const page = pageInfo.news
-const dated = news.filter(item => item.date).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
-const undated = news.filter(item => !item.date)
+const dated = timeline(locale)
+const items = [...undated, ...dated]
 const headline = undated.every(item => item.category === 'acceptance')
   ? ui[locale].acceptanceNews : locale === 'zh' ? '其他动态' : 'Other announcements'
 ---
 <div class="container page-content">
   <PageHeading title={page.name[locale]} detail={page.description[locale]} />
+  <div class="topics" role="group" aria-label={locale === 'zh' ? '按类别筛选' : 'Filter by topic'} hidden>
+    <button type="button" data-topic="" aria-pressed="true">{ui[locale].all} · {items.length}</button>
+    {Object.entries(categories).map(([key, label]) => {
+      const count = items.filter(item => item.category === key).length
+      return count > 0 && <button type="button" data-topic={key} aria-pressed="false">{label[locale]} · {count}</button>
+    })}
+  </div>
   {undated.length > 0 && (
     <section class="content-block news-block">
       <h2>{headline}</h2>
@@ -31,3 +38,35 @@ const headline = undated.every(item => item.category === 'acceptance')
     </section>
   )}
 </div>
+<style>
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics button {
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--accent);
+    border-radius: 6px; padding: 7px 13px; font-size: .9rem; font-weight: 600;
+  }
+  .topics button:hover { border-color: var(--accent); }
+  .topics button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+</style>
+<script>
+  const controls = document.querySelector<HTMLElement>('.topics')
+  if (controls) {
+    const buttons = controls.querySelectorAll<HTMLButtonElement>('button')
+    const filter = (key: string) => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === key)))
+      document.querySelectorAll<HTMLElement>('.news-block').forEach(block => {
+        const rows = Array.from(block.querySelectorAll<HTMLElement>('[data-category]'))
+        rows.forEach(row => { row.hidden = !!key && key !== row.dataset.category })
+        block.hidden = rows.every(row => row.hidden)
+      })
+    }
+    buttons.forEach(b => b.addEventListener('click', () => filter(b.dataset.topic ?? '')))
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target?.hidden) {
+        filter('')
+        target.scrollIntoView()
+      }
+    })
+    controls.hidden = false
+  }
+</script>

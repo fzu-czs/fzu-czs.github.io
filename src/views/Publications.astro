@@ -6,7 +6,7 @@ import { publications } from '../lib/data'
 import { ccfLabel } from '../lib/format'
 import { pageInfo } from '../lib/site'
 import type { Locale, Publication } from '../lib/types'
-import { publicationKinds, ui } from '../lib/ui'
+import { publicationKinds, publicationStatus, ui } from '../lib/ui'
 
 interface Props {
   locale: Locale
@@ -26,7 +26,7 @@ const kinds = (Object.keys(publicationKinds) as Publication['kind'][]).filter(ki
       <span>{labels.search}</span>
       <span class="search-input">
         <Icon name="search" size={20} />
-        <input type="search" name="q" placeholder={labels.searchHint} autocomplete="off" />
+        <input type="search" name="q" placeholder={locale === 'zh' ? '标题、作者、刊会或 DOI' : 'Title, author, venue or DOI'} autocomplete="off" />
       </span>
     </label>
     <div class="filter-selects">
@@ -50,9 +50,19 @@ const kinds = (Object.keys(publicationKinds) as Publication['kind'][]).filter(ki
           {publications.some(p => !p.ccf) && <option value="unspecified">{labels.unknown}</option>}
         </select>
       </label>
+      <label>
+        <span>{locale === 'zh' ? '发表状态' : 'Status'}</span>
+        <select name="status">
+          <option value="">{labels.all}</option>
+          {Object.entries(publicationStatus).map(([key, label]) => <option value={key}>{label[locale]}</option>)}
+        </select>
+      </label>
     </div>
     <div class="filter-feedback">
       <output data-result-count aria-live="polite"></output>
+      <button class="text-link" type="button" data-download-results>
+        {locale === 'zh' ? '导出筛选结果 · BibTeX' : 'Export results · BibTeX'}
+      </button>
       <button class="text-link" type="reset">{labels.clear}</button>
     </div>
   </form>
@@ -72,3 +82,17 @@ const kinds = (Object.keys(publicationKinds) as Publication['kind'][]).filter(ki
 <script>
   import '../scripts/publications'
 </script>
+
+<style>
+  .filter-selects { grid-template-columns: 1fr 1.25fr 1.55fr 1fr 1.1fr; }
+  .filter-feedback { flex-wrap: wrap; gap: 4px 20px; }
+  .filter-feedback output { margin-right: auto; }
+  button:disabled { opacity: .5; text-decoration: none; }
+  @media(max-width: 850px) {
+    .filter-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-selects label:nth-child(3) { grid-column: 1 / -1; grid-row: 3; }
+  }
+  @media(max-width: 460px) {
+    .filter-feedback output { flex: 1 0 100%; }
+  }
+</style>

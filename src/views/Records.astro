@@ -12,6 +12,7 @@ interface Props {
 }
 const { locale, section } = Astro.props
 const page = pageInfo[section]
+const byGrantDate = patents.slice().sort((a, b) => (b.grantDate ?? '').localeCompare(a.grantDate ?? ''))
 const labels = ui[locale]
 const honorKeys = Object.keys(honorGroups) as (keyof typeof honorGroups)[]
 ---
@@ -37,7 +38,7 @@ const honorKeys = Object.keys(honorGroups) as (keyof typeof honorGroups)[]
   )}
   {section === 'patents' && (
     <div class="record-list">
-      {patents.map(patent => (
+      {byGrantDate.map(patent => (
         <article class="record-card" id={patent.id}>
           <div class="record-heading">
             <span class="record-reference">{patent.grantNumber ?? patent.applicationNumber}</span>
