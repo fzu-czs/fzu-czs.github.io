@@ -361,6 +361,54 @@
     "ccf": "T1"
   },
   {
+    "id": "yang-2025-tprepair",
+    "year": 2025,
+    "venue": "ACM TACO",
+    "venueName": "ACM Transactions on Architecture and Code Optimization",
+    "volume": "22",
+    "issue": "1",
+    "articleNumber": "31",
+    "pages": "31:1–31:25",
+    "doi": "10.1145/3705895",
+    "title": "TPRepair: Tree-based Pipelined Repair in Clustered Storage Systems",
+    "language": "en",
+    "authors": [
+      {
+        "name": "Jiahui Yang"
+      },
+      {
+        "name": "Fulin Nan"
+      },
+      {
+        "name": "Zhirong Shen"
+      },
+      {
+        "name": "Zhisheng Chen"
+      },
+      {
+        "name": "Yuhui Cai"
+      },
+      {
+        "name": "Dmitrii Kaplun"
+      },
+      {
+        "name": "Xiaoli Wang"
+      },
+      {
+        "name": "Quanqing Xu"
+      },
+      {
+        "name": "Chuanhui Yang"
+      },
+      {
+        "name": "Jiwu Shu"
+      }
+    ],
+    "kind": "journal",
+    "status": "published",
+    "ccf": "A"
+  },
+  {
     "id": "chen-2025-sdclr",
     "year": 2025,
     "venue": "Integration",

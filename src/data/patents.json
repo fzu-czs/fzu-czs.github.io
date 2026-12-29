@@ -63,6 +63,26 @@
     ]
   },
   {
+    "id": "flow-layer-co-design",
+    "title": {
+      "zh": "连续微流控生物芯片下的流层物理协同设计方法",
+      "en": "Flow-Layer Physical Co-Design for Continuous-Flow Microfluidic Biochips"
+    },
+    "applicationNumber": "CN202210832783.4",
+    "grantNumber": "CN115204095B",
+    "inventorRank": 4,
+    "inventors": [
+      "刘耿耿",
+      "叶正阳",
+      "朱予涵",
+      "陈志盛",
+      "黄兴"
+    ],
+    "status": "granted",
+    "grantDate": "2025-12-30",
+    "recordUrl": "https://eureka.patsnap.com/patent/CN115204095B"
+  },
+  {
     "id": "distributed-channel-mapping",
     "title": {
       "zh": "分布式通道存储下微流控生物芯片映射方法",

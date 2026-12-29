@@ -70,6 +70,20 @@
     "publicationId": "chen-2026-scheduling-wash"
   },
   {
+    "id": "tprepair-publication",
+    "category": "publication",
+    "date": "2025-03-21",
+    "title": {
+      "zh": "TPRepair 在线发表于 ACM TACO",
+      "en": "TPRepair published online in ACM TACO"
+    },
+    "description": {
+      "zh": "这项合作研究采用树形流水线方法，加快集群存储系统中纠删码数据的修复。",
+      "en": "This collaborative work uses a tree-based pipeline to speed up the repair of erasure-coded data in clustered storage systems."
+    },
+    "publicationId": "yang-2025-tprepair"
+  },
+  {
     "id": "national-key-project-start",
     "category": "project",
     "date": "2024-12",
