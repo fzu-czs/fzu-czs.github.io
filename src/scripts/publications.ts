@@ -8,9 +8,9 @@ if (area && form) {
   const switchLanguage = document.querySelector<HTMLAnchorElement>('[data-language-switch]')
   const alternateUrl = switchLanguage?.href
   const chinese = document.documentElement.lang.startsWith('zh')
-  const dimensions = ['year', 'kind', 'venue', 'ccf'] as const
+  const dimensions = ['year', 'kind', 'venue', 'ccf', 'status'] as const
   const query = form.elements.namedItem('q') as HTMLInputElement
-  const selectors = dimensions.map(name => ({ name, control: form.elements.namedItem(name) as HTMLSelectElement }))
+  const selectors = dimensions.map(name => ({ name, control: form.elements.namedItem(name) as HTMLSelectElement })).filter(item => item.control)
   const normalize = (text: string) => text.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   const entries = groups.map(group => ({
     group,
@@ -19,6 +19,20 @@ if (area && form) {
       searchable: normalize(paper.dataset.titleAuthors ?? ''),
     })),
   }))
+  const download = form.querySelector<HTMLButtonElement>('[data-download-results]')
+  download?.addEventListener('click', () => {
+    const citations = entries.flatMap(({ papers }) => papers
+      .filter(({ paper }) => !paper.hidden)
+      .map(({ paper }) => paper.querySelector<HTMLElement>('[data-citation]')?.dataset.citation?.trim())
+      .filter(Boolean))
+    if (!citations.length) return
+    const blob = new Blob([citations.join('\n\n') + '\n'], { type: 'application/x-bibtex;charset=utf-8' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = `zhisheng-chen-${citations.length}.bib`
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+  })
   let urlUpdate: number | undefined
 
   const restoreFromUrl = () => {
@@ -45,6 +59,7 @@ if (area && form) {
       hits += groupHits
     })
 
+    if (download) download.disabled = hits === 0
     if (count) count.textContent = chinese ? `${hits} 项成果` : `${hits} ${hits === 1 ? 'publication' : 'publications'}`
     if (emptyMessage) emptyMessage.hidden = hits !== 0
 
