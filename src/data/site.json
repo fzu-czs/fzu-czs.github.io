@@ -39,7 +39,7 @@
     },
     "news": {
       "name": {"zh": "学术动态", "en": "News"},
-      "description": {"zh": "论文录用、成果发表与科研项目动态", "en": "Paper acceptances, publications, and research updates"}
+      "description": {"zh": "论文录用、成果发表、专利授权与科研项目动态", "en": "Paper acceptances, publications, patent grants and project updates"}
     },
     "contact": {
       "name": {"zh": "联系方式", "en": "Contact"},
