@@ -18,12 +18,13 @@ const details = [
   p.volume ? (p.issue ? `${p.volume}(${p.issue})` : p.volume) : undefined,
   p.pages || p.articleNumber,
 ].filter(Boolean).join(', ')
-const filterText = [p.title, ...p.authors.map(author => author.name), ...self].join(' ')
+const filterText = [p.title, p.venue, p.venueName, p.doi, ...p.authors.map(author => author.name), ...self].join(' ')
 ---
 <article class:list={['publication', { 'publication-compact': compact }]}
   id={compact ? undefined : p.id}
   data-publication={compact ? undefined : p.id}
   data-title-authors={compact ? undefined : filterText}
+  data-status={compact ? undefined : p.status}
   data-year={compact ? undefined : p.year}
   data-kind={compact ? undefined : p.kind}
   data-venue={compact ? undefined : p.venue}
