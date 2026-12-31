@@ -36,7 +36,6 @@ const structuredData = section === 'home' && !notFound ? {
     url: profile.schoolUrl,
     parentOrganization: { '@type': 'CollegeOrUniversity', name: profile.university[locale] },
   },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.university[locale] },
   sameAs: profile.links.map(link => link.url),
   knowsAbout: ['Electronic Design Automation', 'Microfluidic Biochips', 'Computational Intelligence', 'AI for EDA'],
 } : undefined
