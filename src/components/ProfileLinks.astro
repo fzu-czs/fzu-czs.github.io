@@ -3,13 +3,17 @@ import Icon from './Icon.astro'
 import { profile } from '../lib/data'
 import type { Locale } from '../lib/types'
 
-interface Props {
-  locale: Locale
-}
+interface Props { locale: Locale }
 const { locale } = Astro.props
+function logo(url: string) {
+  const host = new URL(url).hostname
+  if (host === 'dblp.org') return 'dblp'
+  if (host === 'orcid.org') return 'orcid'
+  return host.endsWith('.fzu.edu.cn') ? 'school' : 'link'
+}
 ---
 {profile.links.length > 0 && (
   <ul class="profile-links" role="list">
-    {profile.links.map(link => <li><a href={link.url}>{link.label[locale]} <Icon name="external" size={13} /></a></li>)}
+    {profile.links.map(link => <li><a href={link.url}><Icon name={logo(link.url)} size={18}/>{link.label[locale]}</a></li>)}
   </ul>
 )}

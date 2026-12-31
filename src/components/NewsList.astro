@@ -20,11 +20,11 @@ const labels = ui[locale]
       : item.projectId ? `${pageUrl(locale, 'projects')}#${item.projectId}` : item.link?.url
     return (
       <li data-category={item.category} id={compact ? undefined : item.id}>
-        <div class="news-stamp">
+        {(!compact || item.date) && <div class="news-stamp">
           {item.date
             ? <time datetime={item.date}>{dateLabel(item.date, locale)}</time>
             : item.context ? <span>{item.context}</span> : null}
-        </div>
+        </div>}
         <div class="news-body">
           {!compact && <span class="news-category">{categories[item.category][locale]}</span>}
           <h3>{compact && href ? <a href={href}>{item.title[locale]}</a> : item.title[locale]}</h3>

@@ -1,13 +1,16 @@
 ---
+import Icon from './Icon.astro'
 interface Props {
+  locale: 'zh' | 'en'
   title: string
-  href?: string
-  label?: string
-  id?: string
+  href: string
+  label: string
+  id: string
+  icon: 'news' | 'book' | 'layers'
 }
-const { title, href, label, id } = Astro.props
+const { title, href, label, id, icon } = Astro.props
 ---
 <div class="section-heading">
-  <h2 id={id}>{title}</h2>
-  {href && label && <a class="text-link section-link" href={href}>{label}</a>}
+  <h2 id={id}><Icon name={icon} size={25}/>{title}</h2>
+  <a class="text-link section-link" href={href} aria-label={label}>{Astro.props.locale === 'zh' ? '查看全部' : 'View all'}</a>
 </div>

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro'
 import { profile } from '../lib/data'
-import { alternateLocale, htmlLanguage, navigation, pageInfo, pageUrl } from '../lib/site'
+import { alternateLocale, asset, htmlLanguage, navigation, pageInfo, pageUrl } from '../lib/site'
 import type { Locale, Section } from '../lib/types'
 import { ui } from '../lib/ui'
 
@@ -12,29 +12,45 @@ interface Props {
 const { locale, section } = Astro.props
 const alternate = alternateLocale(locale)
 const labels = ui[locale]
+const groups: Partial<Record<Section, { title: string, children: Section[] }>> = {
+  research: { title: locale === 'zh' ? '科学研究' : 'Research', children: ['research', 'projects', 'patents'] },
+  teaching: { title: locale === 'zh' ? '教学与培养' : 'Teaching', children: ['teaching', 'students'] },
+}
+const topLevel = navigation.filter(item => !Object.values(groups).some(g => g.children.includes(item) && g.children[0] !== item))
+const current = (item: Section) => section === item ? 'page' : undefined
 ---
 <a class="skip-link" href="#main-content">{labels.skip}</a>
 <header class="site-header">
-  <div class="header-inner">
+  <div class="container header-inner">
     <a class="brand" href={pageUrl(locale, 'home')}>
-      <span class="brand-mark" aria-hidden="true">ZC</span>
+      <img src={asset('favicon.svg')} alt="" width="38" height="38"/>
       <span class="brand-name">{profile.name[locale]}</span>
     </a>
     <nav class="desktop-nav" aria-label={labels.nav}>
-      {navigation.map(item => <a href={pageUrl(locale, item)} aria-current={section === item ? 'page' : undefined}>{pageInfo[item].name[locale]}</a>)}
+      {topLevel.map(item => {
+        const group = groups[item]
+        return group ? (
+          <details data-menu class:list={['nav-dropdown', { current: group.children.includes(section) }]}>
+            <summary>{group.title}<Icon name="chevron" size={15} /></summary>
+            <div class="nav-panel">
+              {group.children.map(child => <a href={pageUrl(locale, child)} aria-current={current(child)}>{pageInfo[child].name[locale]}</a>)}
+            </div>
+          </details>
+        ) : <a href={pageUrl(locale, item)} aria-current={current(item)}>{pageInfo[item].name[locale]}</a>
+      })}
     </nav>
     <div class="header-tools">
       <a class="language-switch" href={pageUrl(alternate, section)} hreflang={htmlLanguage[alternate]} lang={htmlLanguage[alternate]} data-language-switch
-         aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}>{locale === 'zh' ? 'EN' : '中文'}</a>
+         aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}><Icon name="globe" size={18} />{locale === 'zh' ? 'EN' : '中文'}</a>
       <button class="icon-button theme-switch" type="button" data-theme-toggle data-light-label={labels.light} data-dark-label={labels.dark}
               aria-label={labels.dark} title={labels.dark} hidden>
-        <span data-theme-icon="light"><Icon name="sun" /></span>
-        <span data-theme-icon="dark"><Icon name="moon" /></span>
+        <span data-theme-icon="light"><Icon name="sun" size={20} /></span>
+        <span data-theme-icon="dark"><Icon name="moon" size={20} /></span>
       </button>
-      <details class="mobile-nav" data-mobile-nav>
-        <summary class="icon-button" aria-label={labels.menu} title={labels.menu}><Icon name="menu" /></summary>
-        <nav class="mobile-panel" aria-label={labels.nav}>
-          {navigation.map(item => <a href={pageUrl(locale, item)} aria-current={section === item ? 'page' : undefined}>{pageInfo[item].name[locale]}</a>)}
+      <details class="mobile-nav" data-menu>
+        <summary class="icon-button" aria-label={labels.menu} title={labels.menu}><Icon name="menu" size={22}/></summary>
+        <nav class="mobile-panel nav-panel" aria-label={labels.nav}>
+          {navigation.map(item => <a href={pageUrl(locale, item)} aria-current={current(item)}>{pageInfo[item].name[locale]}</a>)}
         </nav>
       </details>
     </div>
