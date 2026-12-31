@@ -1,88 +1,87 @@
 [
   {
-    "id": "eda",
+    "id": "microfluidics",
     "title": {
-      "zh": "电子设计自动化",
-      "en": "Electronic Design Automation"
+      "zh": "微流控生物芯片设计自动化",
+      "en": "Design Automation for Microfluidic Biochips"
     },
     "description": {
-      "zh": "研究设计约束下的综合、布局与布线方法，关注结构、路径和实现开销之间的权衡。",
-      "en": "Study synthesis, placement, and routing under design constraints, with an emphasis on trade-offs in structure, interconnect, and implementation cost."
+      "zh": "微流控生物芯片设计中的一个核心问题，是在时序与资源约束下，将生化实验流程映射为芯片上的操作序列、模块布局与流体路径。操作调度决定通道的占用时段，模块布局则限定可选的输运路径。针对二者之间的相互制约关系，研究高层综合与物理设计的协同优化方法。",
+      "en": "Designing a microfluidic biochip involves mapping a biochemical protocol to a schedule, a module layout, and a set of fluid routes. Scheduling determines when channels are available for reuse, while placement constrains routing. The central research question is how to optimize high-level synthesis and physical design jointly under timing and resource constraints."
     },
-    "topics": [
+    "topics": [],
+    "architectures": [
       {
-        "zh": "物理设计",
-        "en": "Physical Design"
+        "title": {
+          "zh": "连续流微流控生物芯片",
+          "en": "Continuous-flow biochips"
+        },
+        "description": {
+          "zh": "在连续流架构中，微通道兼具流体输运与临时存储功能。针对通道复用带来的资源竞争与清洗开销，研究分布式通道存储条件下的应用映射、容量约束下的动态调度与清洗优化，以及控制端口受限时的控制层布线问题。",
+          "en": "In continuous-flow architectures, channels serve as both transport paths and temporary storage. Their reuse creates resource conflicts and adds washing overhead. Research addresses application mapping with distributed channel storage, joint scheduling and washing under capacity constraints, and control-layer routing with a limited number of ports."
+        },
+        "papers": [
+          "chen-2019-physical-synthesis",
+          "chen-2024-capacity-wash",
+          "chen-2025-sdclr"
+        ]
       },
       {
-        "zh": "布线优化",
-        "en": "Routing Optimization"
+        "title": {
+          "zh": "全可编程阀阵列生物芯片",
+          "en": "Fully programmable valve array biochips"
+        },
+        "description": {
+          "zh": "针对压力路径干扰对操作时序的影响，研究时序驱动的调度与布局方法。围绕阀阵列的资源利用与废液量控制，研究模块布局与流体单元分配的协同优化。其他研究内容包括多端口条件下的多缓冲液并行清洗优化。",
+          "en": "Research on fully programmable valve arrays addresses the effects of pressure-path interference on scheduling and placement, as well as the joint optimization of module placement and fluid-to-cell assignment to reduce waste. A further line of work studies parallel washing with multiple buffers on multi-port arrays."
+        },
+        "papers": [
+          "wang-2026-timing-placement",
+          "wang-2026-wa-cop",
+          "liu-2027-parawash"
+        ]
       }
     ]
   },
   {
-    "id": "microfluidics",
+    "id": "eda",
     "title": {
-      "zh": "微流控生物芯片设计自动化",
-      "en": "Microfluidic Biochip Design Automation"
+      "zh": "集成电路物理设计",
+      "en": "Integrated Circuit Physical Design"
     },
     "description": {
-      "zh": "研究如何将芯片上的流体操作映射为可实现的布局、流体路径和阀门控制方案，主要面向连续流架构及全可编程阀阵列。",
-      "en": "Study how to map on-chip fluid operations to realizable layouts, fluid paths, and valve control, with a focus on continuous-flow architectures and fully programmable valve arrays."
+      "zh": "面向超大规模集成电路的互连优化，研究直角、八方向及 X 结构布线模型下的斯坦纳最小树构造方法，以及面向先进互连工艺的性能驱动多层布线算法。",
+      "en": "Research on VLSI interconnects includes Steiner minimum tree construction for rectilinear, octagonal, and X-architecture routing, as well as performance-driven multilayer routing for advanced interconnect technologies."
     },
     "topics": [
       {
-        "zh": "连续流微流控生物芯片",
-        "en": "Continuous-Flow Microfluidic Biochips"
+        "zh": "互连优化",
+        "en": "Interconnect optimization"
       },
       {
-        "zh": "全可编程阀阵列生物芯片",
-        "en": "Fully Programmable Valve Array Biochips"
-      },
-      {
-        "zh": "高层综合",
-        "en": "High-Level Synthesis"
-      },
-      {
-        "zh": "架构综合",
-        "en": "Architectural Synthesis"
-      },
-      {
-        "zh": "布局与布线",
-        "en": "Placement and Routing"
-      },
-      {
-        "zh": "流体调度与清洗优化",
-        "en": "Fluid Scheduling and Wash Optimization"
-      },
-      {
-        "zh": "控制层设计",
-        "en": "Control-Layer Design"
-      },
-      {
-        "zh": "AI 驱动的设计自动化",
-        "en": "AI-Driven Design Automation"
+        "zh": "多层布线",
+        "en": "Multilayer routing"
       }
     ]
   },
   {
     "id": "optimization",
     "title": {
-      "zh": "计算智能与优化",
-      "en": "Computational Intelligence and Optimization"
+      "zh": "计算智能与组合优化",
+      "en": "Computational Intelligence and Combinatorial Optimization"
     },
     "description": {
-      "zh": "研究面向布局、布线和应用映射等组合优化问题的求解方法，包括粒子群优化和混合启发式算法。",
-      "en": "Develop optimization methods for placement, routing, and application mapping, including particle swarm optimization and hybrid heuristics."
+      "zh": "针对电路布线和微流控生物芯片应用映射中的组合优化问题，研究自适应粒子群优化与混合启发式算法，重点考察解的表示方式和搜索策略对求解质量与计算效率的影响。",
+      "en": "Research on circuit routing and biochip application mapping examines how solution representations and search strategies affect solution quality and computational cost in adaptive particle swarm optimization and hybrid heuristics."
     },
     "topics": [
       {
         "zh": "粒子群优化",
-        "en": "Particle Swarm Optimization"
+        "en": "Particle swarm optimization"
       },
       {
-        "zh": "组合优化",
-        "en": "Combinatorial Optimization"
+        "zh": "混合启发式算法",
+        "en": "Hybrid heuristics"
       }
     ]
   },
@@ -93,17 +92,17 @@
       "en": "AI for EDA"
     },
     "description": {
-      "zh": "探索人工智能方法如何辅助设计空间搜索、方案评价与优化。",
-      "en": "Explore how AI can support design-space exploration, candidate evaluation, and optimization."
+      "zh": "针对芯片设计空间探索中候选方案评估开销较大的问题，探索基于人工智能的设计代价预测与方案筛选方法，关注预测精度、搜索效率和设计质量之间的权衡。",
+      "en": "Evaluating every candidate in a large design space can be computationally expensive. This exploratory work investigates whether AI-based cost estimates can guide the search toward promising designs while reducing evaluation time without sacrificing design quality."
     },
     "topics": [
       {
         "zh": "设计空间探索",
-        "en": "Design-Space Exploration"
+        "en": "Design space exploration"
       },
       {
-        "zh": "智能优化",
-        "en": "Intelligent Optimization"
+        "zh": "设计代价预测",
+        "en": "Design cost estimation"
       }
     ]
   }
