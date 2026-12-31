@@ -39,7 +39,7 @@ const headline = undated.every(item => item.category === 'acceptance')
   )}
 </div>
 <style>
-  .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics { margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
   .topics button {
     border: 1px solid var(--line-strong); background: var(--bg); color: var(--accent);
     border-radius: 6px; padding: 7px 13px; font-size: .9rem; font-weight: 600;
@@ -50,23 +50,41 @@ const headline = undated.every(item => item.category === 'acceptance')
 <script>
   const controls = document.querySelector<HTMLElement>('.topics')
   if (controls) {
-    const buttons = controls.querySelectorAll<HTMLButtonElement>('button')
+    const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>('button'))
+    const language = document.querySelector<HTMLAnchorElement>('[data-language-switch]')
     const filter = (key: string) => {
+      const url = new URL(location.href)
+      const target = document.getElementById(url.hash.slice(1))
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === key)))
       document.querySelectorAll<HTMLElement>('.news-block').forEach(block => {
         const rows = Array.from(block.querySelectorAll<HTMLElement>('[data-category]'))
         rows.forEach(row => { row.hidden = !!key && key !== row.dataset.category })
         block.hidden = rows.every(row => row.hidden)
       })
+      if (key) url.searchParams.set('topic', key)
+      else url.searchParams.delete('topic')
+      if (target?.hidden) url.hash = ''
+      if (url.href !== location.href) history.replaceState(history.state, '', url)
+      if (language) {
+        const alternate = new URL(language.href)
+        alternate.search = url.search
+        alternate.hash = url.hash
+        language.href = alternate.href
+      }
+    }
+    const restore = () => {
+      const key = new URLSearchParams(location.search).get('topic')
+      const target = document.getElementById(location.hash.slice(1))
+      const conflict = target?.dataset.category && target.dataset.category !== key
+      filter(key && !conflict && buttons.some(b => b.dataset.topic === key) ? key : '')
     }
     buttons.forEach(b => b.addEventListener('click', () => filter(b.dataset.topic ?? '')))
+    window.addEventListener('popstate', restore)
     window.addEventListener('hashchange', () => {
-      const target = document.getElementById(location.hash.slice(1))
-      if (target?.hidden) {
-        filter('')
-        target.scrollIntoView()
-      }
+      restore()
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
     })
     controls.hidden = false
+    restore()
   }
 </script>

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro'
+import { profile } from '../lib/data'
+import { emailLink } from '../lib/site'
+import { ui } from '../lib/ui'
+import type { Locale } from '../lib/types'
+
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const copy = locale === 'zh' ? '复制邮箱地址' : 'Copy email address'
+---
+<div class="email-row">
+  <a class="email-link" href={emailLink(profile.email)}><Icon name="mail" size={18} />{profile.email}</a>
+  <button type="button" data-copy-email={profile.email} data-success={ui[locale].copied}
+    data-error={locale === 'zh' ? '请手动复制邮箱地址' : 'Select the email address to copy it'}
+    aria-label={copy} title={copy} hidden>
+    <Icon name="copy" size={16}/><span role="status"></span>
+  </button>
+</div>
+<style>
+  .email-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1px; margin-top: 10px; }
+  .email-link { min-width: 0; font-weight: 540; line-height: 1.35; margin: 0; }
+  button { position: relative; display: grid; place-items: center; padding: 8px; border: none; background: transparent; border-radius: 6px; color: var(--muted); }
+  button:hover { color: var(--accent); background: var(--accent-soft); }
+  [role=status]:not(:empty) { z-index: 2; position: absolute; bottom: 100%; right: 0; padding: 5px 10px; font-size: .875rem; color: var(--bg); background: var(--heading); border-radius: 6px; white-space: nowrap; }
+</style>

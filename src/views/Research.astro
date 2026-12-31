@@ -2,18 +2,18 @@
 import ChipDiagram from '../components/ChipDiagram.astro'
 import Icon from '../components/Icon.astro'
 import PageHeading from '../components/PageHeading.astro'
-import { research } from '../lib/data'
+import { research, publications } from '../lib/data'
 import { pageInfo, pageUrl } from '../lib/site'
 import type { Locale } from '../lib/types'
-import { ui } from '../lib/ui'
+import { publicationStatus, ui } from '../lib/ui'
 
-interface Props {
-  locale: Locale
-}
+interface Props { locale: Locale }
 const { locale } = Astro.props
 const page = pageInfo.research
 const focus = research.find(area => area.id === 'microfluidics')
 const others = research.filter(area => area.id !== 'microfluidics')
+const papers = new Map(publications.map(p => [p.id, p]))
+const references = locale === 'zh' ? '相关论文' : 'Related papers'
 ---
 <div class="container page-content">
   <PageHeading title={page.name[locale]} detail={page.description[locale]} />
@@ -28,9 +28,32 @@ const others = research.filter(area => area.id !== 'microfluidics')
         </div>
         <ChipDiagram locale={locale} />
       </div>
-      <ul class="research-topics" role="list">
-        {focus.topics.map(topic => <li>{topic[locale]}</li>)}
-      </ul>
+      {focus.architectures && (
+        <div class="architectures">
+          {focus.architectures.map(group => (
+            <section>
+              <h3>{group.title[locale]}</h3>
+              <p>{group.description[locale]}</p>
+              <div class="references">
+                <span>{references}</span>
+                <ul role="list">
+                  {group.papers.map(id => {
+                    const paper = papers.get(id)
+                    if (!paper) throw new Error('Unknown research publication ' + id)
+                    const status = paper.status === 'accepted' ? ' (' + publicationStatus.accepted[locale] + ')' : ''
+                    return <li>
+                      <a class="text-link" href={pageUrl(locale,'publications') + '#' + id} title={paper.title}
+                        aria-label={paper.venue + ' ' + paper.year + status + ' · ' + paper.title}>
+                        {paper.venue} {paper.year}{status}
+                      </a>
+                    </li>
+                  })}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
     </section>
   )}
   <div class="research-grid">
@@ -44,3 +67,17 @@ const others = research.filter(area => area.id !== 'microfluidics')
     ))}
   </div>
 </div>
+<style>
+  .research-focus p { line-height: 1.85; text-wrap: pretty; }
+  .architectures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(22px,4vw,56px); margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--line-strong); }
+  .architectures section { display: flex; flex-direction: column; min-width: 0; }
+  h3 { font-size: 1.16rem; margin-bottom: 10px; }
+  .references { margin-top: auto; padding-top: 8px; font-size: .9rem; }
+  .references span { color: var(--muted); }
+  .references ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin-top: 4px; }
+  .references li { max-width: 100%; }
+  .references a { font-weight: 570; }
+  @media(max-width:800px) {
+    .architectures { grid-template-columns: 1fr; gap: 26px; margin-top: 18px; padding-top: 20px; }
+  }
+</style>

@@ -18,9 +18,15 @@ const details = [
   p.volume ? (p.issue ? `${p.volume}(${p.issue})` : p.volume) : undefined,
   p.pages || p.articleNumber,
 ].filter(Boolean).join(', ')
+const illustrations: Record<string, string> = {
+  'liu-2027-parawash': 'parawash',
+  'pan-2027-sdfls': 'sdfls',
+  'wang-2026-wa-cop': 'wacop',
+}
+const thumbnail = compact && illustrations[p.id]
 const filterText = [p.title, p.venue, p.venueName, p.doi, ...p.authors.map(author => author.name), ...self].join(' ')
 ---
-<article class:list={['publication', { 'publication-compact': compact }]}
+<article class:list={['publication', { 'publication-compact': compact, 'illustrated': thumbnail }]}
   id={compact ? undefined : p.id}
   data-publication={compact ? undefined : p.id}
   data-title-authors={compact ? undefined : filterText}
@@ -29,6 +35,7 @@ const filterText = [p.title, p.venue, p.venueName, p.doi, ...p.authors.map(autho
   data-kind={compact ? undefined : p.kind}
   data-venue={compact ? undefined : p.venue}
   data-ccf={compact ? undefined : p.ccf ?? 'unspecified'}>
+  {thumbnail && <img class="paper-art" src={asset(`images/${thumbnail}.svg`)} alt="" width="144" height="100" loading="lazy" />}
   <div class="publication-meta">
     <span class="venue-label" title={p.venueName}>{p.venue}</span>
     <span class="publication-year">{p.year}</span>

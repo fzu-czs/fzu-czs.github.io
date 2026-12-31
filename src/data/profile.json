@@ -29,12 +29,16 @@
   },
   "bio": [
     {
-      "zh": "我研究如何将生化实验流程映射到微流控生物芯片上，尤其关注流体调度与通道清洗的协同优化。我的研究面向连续流和全可编程阀阵列两类生物芯片，涵盖高层综合、架构综合、布局布线与控制层设计。我也探索计算智能与人工智能在电子设计自动化（EDA）中的应用。",
-      "en": "I study how to map biochemical protocols onto microfluidic biochips, with a focus on jointly optimizing fluid scheduling and channel washing. My work on continuous-flow and fully programmable valve array biochips spans high-level and architectural synthesis, placement and routing, and control-layer design. I also explore how computational intelligence and AI can support electronic design automation (EDA)."
+      "zh": "主要研究领域为电子设计自动化（EDA）与计算智能。针对连续流微流控生物芯片中微通道兼具输运与存储功能的特点，研究了分布式通道存储条件下的应用映射方法，以及流体调度与通道清洗的协同优化方法。近年来，研究工作拓展至全可编程阀阵列生物芯片，重点关注时序驱动的调度与布局、多端口并行清洗等问题。",
+      "en": "Zhisheng Chen’s research interests lie in electronic design automation (EDA) and computational intelligence. His work on continuous-flow microfluidic biochips addresses application mapping when channels serve as both transport paths and storage resources, as well as the joint optimization of fluid scheduling and channel washing. His recent research on fully programmable valve arrays focuses on timing-driven scheduling and placement and on parallel washing across multiple ports."
     },
     {
-      "zh": "我现任福州大学计算机与大数据学院讲师。2016 年和 2023 年，我先后在福州大学获得计算机科学与技术专业的学士和博士学位，随后在厦门大学信息学院从事博士后研究。",
-      "en": "I am a lecturer in the School of Computer Science, Big Data and Software at Fuzhou University. I earned my bachelor's degree in 2016 and my PhD in 2023, both in computer science and technology at Fuzhou University. I then conducted postdoctoral research at the School of Informatics, Xiamen University."
+      "zh": "以第一作者在 ACM Transactions on Design Automation of Electronic Systems（ACM TODAES）等期刊及 DATE 等国际会议上发表论文，合作研究成果发表于 IEEE Transactions on Computers、DAC 等。作为共同发明人获授权发明专利 {patents} 项。",
+      "en": "His first-author publications include articles in ACM Transactions on Design Automation of Electronic Systems (ACM TODAES) and a paper at DATE. He has also co-authored papers in IEEE Transactions on Computers and at DAC. He is a co-inventor on {patents} granted patents."
+    },
+    {
+      "zh": "曾主持中国博士后科学基金面上项目，作为项目骨干参与国家重点研发计划青年科学家项目，并参与国家自然科学基金面上项目。",
+      "en": "He led a project under the General Program of the China Postdoctoral Science Foundation. He is a key member of a Young Scientists Project under the National Key R&D Program of China and has contributed to a General Program project funded by the National Natural Science Foundation of China."
     }
   ],
   "collaboration": {
@@ -71,5 +75,9 @@
       },
       "url": "https://orcid.org/0000-0003-3626-8183"
     }
-  ]
+  ],
+  "homeIntro": {
+    "zh": "主要从事电子设计自动化（EDA）与计算智能研究。围绕微流控生物芯片的高层综合、物理设计与控制层设计，重点研究流体调度与通道清洗的协同优化方法。",
+    "en": "Zhisheng Chen studies electronic design automation and computational intelligence. His research on microfluidic biochips spans high-level synthesis, physical design, and control-layer design, with an emphasis on joint optimization of fluid scheduling and channel washing."
+  }
 }

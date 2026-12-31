@@ -64,6 +64,7 @@ if (area && form) {
     if (emptyMessage) emptyMessage.hidden = hits !== 0
 
     const url = new URL(location.href)
+    if (document.getElementById(url.hash.slice(1))?.hidden) url.hash = ''
     const input = [['q', query.value.trim()], ...selectors.map(({ name, control }) => [name, control.value])]
     input.forEach(([key, value]) => {
       if (value) url.searchParams.set(key, value)
@@ -91,6 +92,7 @@ if (area && form) {
   })
   form.addEventListener('reset', () => window.setTimeout(applyFilters, 0))
   window.addEventListener('popstate', () => {
+    window.clearTimeout(urlUpdate)
     restoreFromUrl()
     applyFilters()
   })

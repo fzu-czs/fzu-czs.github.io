@@ -18,6 +18,7 @@ export type Profile = {
   officialNameSource: string
   email: string
   portrait: { path: string; width: number; height: number }
+  homeIntro: Localized
   headline: Localized
   bio: Localized[]
   collaboration: Localized
@@ -26,21 +27,12 @@ export type Profile = {
   links: Resource[]
 }
 
-export type Experience = {
-  id: string
-  category: 'employment' | 'postdoc' | 'education' | 'service'
-  from: string
-  to?: string
-  title: Localized
-  organization: Localized
-  detail?: Localized
-}
-
 export type ResearchArea = {
   id: string
   title: Localized
   description: Localized
   topics: Localized[]
+  architectures?: { title: Localized; description: Localized; papers: string[] }[]
 }
 
 export type Author = {

@@ -3,15 +3,15 @@
   "pages": {
     "home": {
       "name": {"zh": "首页", "en": "Home"},
-      "description": {"zh": "陈志盛，福州大学计算机与大数据学院讲师。研究方向包括电子设计自动化、微流控生物芯片、计算智能与 AI for EDA。", "en": "Zhisheng Chen, Lecturer at Fuzhou University. Research in electronic design automation, microfluidic biochips, computational intelligence, and AI for EDA."}
+      "description": {"zh": "陈志盛，福州大学计算机与大数据学院讲师，主要从事电子设计自动化与计算智能研究，研究重点为微流控生物芯片设计自动化。", "en": "Zhisheng Chen is a lecturer at Fuzhou University. His research focuses on design automation for microfluidic biochips and computational intelligence."}
     },
     "biography": {
       "name": {"zh": "个人简介", "en": "Biography"},
-      "description": {"zh": "教育与任职经历", "en": "Education and academic appointments"}
+      "description": {"zh": "福州大学计算机与大数据学院讲师，主要从事微流控生物芯片设计自动化与计算智能研究。", "en": "Lecturer at Fuzhou University specializing in design automation for microfluidic biochips and computational intelligence."}
     },
     "research": {
       "name": {"zh": "研究方向", "en": "Research"},
-      "description": {"zh": "电子设计自动化、微流控生物芯片与智能优化", "en": "Electronic design automation, microfluidic biochips, and intelligent optimization"}
+      "description": {"zh": "微流控生物芯片设计自动化、集成电路物理设计与智能优化", "en": "Microfluidic biochip design automation, integrated circuit physical design, and intelligent optimization"}
     },
     "publications": {
       "name": {"zh": "学术成果", "en": "Publications"},

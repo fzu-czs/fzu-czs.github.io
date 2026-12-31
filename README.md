@@ -2,9 +2,15 @@
 
 面向福州大学计算机与大数据学院陈志盛讲师的中英双语学术主页。项目使用 Astro、TypeScript 和静态 CSS，GitHub Actions 构建并发布到 GitHub Pages。首页默认为中文，英文站位于 `/en/`，每个栏目均有对应的语言页面。
 
+## 在原仓库应用本次改版
+
+本次改版基于 `fzu-czs/fzu-czs.github.io` 的 `4875f52b9e3355b2937a3e13b9aa9253456aaf41`。保留原 GitHub Actions 工作流、依赖、页面地址和学术记录。请在原仓库的新分支上应用改动。若仓库已有更新，先核对差异，尤其是 `src/data/profile.json` 中的个人资料。本次更新调整了双语简介和研究方向，在研究方向页增加了文献链接。
+
+首页的芯片主视觉和三幅论文缩略图用于装饰，不代表实物、论文原图或实验结果。主视觉位于 `public/images/microfluidic-chip.webp`。论文缩略图按成果 ID 在 `src/components/PublicationRow.astro` 中关联，未配置插图的成果可直接用文字展示。
+
 ## 本地启动与检查
 
-安装 Node.js 24 LTS，在含有 `package.json` 的 `academic-homepage` 目录运行下列命令。终端会显示本地访问地址，默认端口为 4321。
+安装 Node.js 24 LTS，在含有 `package.json` 的仓库根目录运行下列命令。终端会显示本地访问地址，默认端口为 4321。
 
 ```bash
 npm ci
@@ -29,7 +35,7 @@ npm run preview
 | 文件 | 可编辑内容 |
 | --- | --- |
 | `profile.json` | 姓名、职称、单位、简介、照片路径、学术链接和联系文案 |
-| `biography.json` | 教育、博士后、工作与学术服务时间轴 |
+| `biography.json` | 原履历数据归档，网站不展示 |
 | `research.json` | 研究方向、主题和简介 |
 | `publications.json` | 期刊论文、会议论文、专著章节及引用信息 |
 | `projects.json` | 科研项目、来源、执行期和本人角色 |
@@ -42,7 +48,9 @@ npm run preview
 
 ### 更新简介与学术链接
 
-编辑 `profile.json` 的 `headline` 和 `bio`。首页和个人简介页均使用 `bio` 的双语段落。工作与教育履历在 `biography.json` 中更新，`from` 和 `to` 使用 `YYYY-MM`。现任职务可省略 `to`。学术服务使用 `category: "service"`，首条记录加入后对应模块才会显示。
+首页使用 `profile.json` 中的 `homeIntro` 双语短简介。个人简介页面使用 `bio` 的双语段落。简介中的 `{patents}` 在构建时统计已授权且发明人名单中含本人姓名的专利。首页和个人简介页保留当前单位及职称，不展示教育和工作履历。
+
+`research.json` 的 `architectures` 分别介绍连续流和全可编程阀阵列生物芯片。`papers` 引用 `publications.json` 中的成果 ID。方向页自动显示发表载体、年份及录用状态。
 
 学术平台入口由 `profile.json` 的 `links` 生成。取得并核对 Google Scholar、GitHub 或 ResearchGate 的个人主页后，可加入包含 `label` 和 `url` 的记录。当前学院英文名称采用福州大学英文官网的两院合署名称。[福州大学英文院系目录](https://en.fzu.edu.cn/School.htm)
 
@@ -73,11 +81,11 @@ npm run preview
 
 - 按原顺序填写 `authors`。如有对应标记，填写 `coFirst` 或 `corresponding`。
 - `kind` 取 `journal`、`conference` 或 `chapter`。期刊用 `volume`、`issue`、`pages` 或 `articleNumber`。书章用 `venueName` 填书名，用 `publisher` 填出版社。
-- `status` 取 `accepted` 或 `published`。已录用的会议条目可用会议年份，待出版确认后更新状态和卷期或页码。当前两篇录用记录按简历状态展示。
+- `status` 取 `accepted` 或 `published`。已录用的会议条目可用会议年份，待出版确认后更新状态和卷期或页码。录用状态以内容文件中的记录为准。
 - `ccf` 支持 `A`、`B`、`C`、`T1`、`T2`。分类沿用简历记录。若没有对应级别，可省略字段。
 - 在线发表年份与正式卷期年份不同时，`year` 用于列表排序，`issueYear` 用于 BibTeX 的正式卷期引用。可用双语 `yearNote` 说明两个年份。
 - `doi` 填写不带网址前缀的 DOI。已经核对的论文页、代码或会议议程分别放到 `paper`、`code`、`program`。空字段会隐藏，BibTeX 由记录自动生成。
-- `featured: true` 将成果纳入首页。筛选选项会随数据自动更新，在中英文之间切换时会保留当前筛选条件。
+- `featured: true` 将成果纳入首页，默认显示前三项，其余可展开查看。筛选选项会随数据自动更新，在中英文之间切换时会保留当前筛选条件。
 
 ### 增加科研项目与专利
 
@@ -105,7 +113,7 @@ npm run preview
 
 - `date` 可填写已证实的 `YYYY`、`YYYY-MM` 或 `YYYY-MM-DD`。仅知道会议年份时，可用 `context` 写会议名称和年份。录用消息可省略日期，时间轴按已知日期倒序展示。
 - `publicationId` 或 `projectId` 使用对应数据文件中的 `id`，页面会生成栏目内链接。外部来源可写入 `link`。
-- `featured: true` 让该动态进入首页。同批首页动态按 `news.json` 的排列顺序显示。
+- 首页先显示 `featured: true` 的未注明日期的消息，再按日期列出近期动态。桌面端最多展示五条，手机端最多展示三条。动态页支持使用 `?topic=patent` 等参数分享分类。
 
 获奖记录写入 `honors.json`，类别为 `research`、`scholarship` 或 `campus`。只有年份得到确认时才填写 `year`。
 
@@ -123,42 +131,20 @@ npm run preview
 
 ### 修改配色与导航
 
-在 `src/styles/global.css` 顶部修改 CSS 变量。每个 `light-dark()` 的第一项为浅色值，第二项为深色值。`--primary` 控制主按钮和品牌色，`--accent` 控制链接与标记，`--canvas` 控制首页浅底区域。修改后用两种主题检查文字可读性。
+在 `src/styles/global.css` 顶部修改 CSS 变量。每个 `light-dark()` 的第一项为浅色值，第二项为深色值。`--primary` 控制主按钮和品牌色，`--accent` 控制链接与标记，首页背景和响应式布局在 `src/styles/home.css` 中，导航样式在 `src/styles/header.css` 中。修改后用两种主题检查文字可读性。
 
-编辑 `site.json` 的 `navigation` 可调整顶部栏目顺序，也可从数组移除某个入口。原有页面地址仍可访问。栏目标题和摘要可在 `pages` 修改。创建全新的一级页面时，需要添加路由及页面模板。
+编辑 `site.json` 的 `navigation` 可调整栏目顺序。桌面端的科学研究、教学与培养两组子菜单在 `src/components/Header.astro` 的 `groups` 中配置。手机菜单按原始顺序展示所有栏目。栏目标题和摘要可在 `pages` 修改。创建全新的一级页面时，需要添加路由及页面模板。
 
-## 发布到 GitHub Pages
+## 发布到原 GitHub Pages 站点
 
-仓库与 Pages 发布由具备 GitHub 仓库管理权限的账号完成。新建公开仓库时，把名称设为实际用户名加 `.github.io`，访问地址即 `https://<用户名>.github.io/`。如果该用户站点已用于其他项目，可创建名为 `academic-homepage` 的公开仓库，使用 `https://<用户名>.github.io/academic-homepage/`。工作流会自动适配两种地址。[Astro 的 GitHub Pages 部署说明](https://docs.astro.build/en/guides/deploy/github/)
-
-1. 将压缩包解压，进入含 `package.json` 的目录。确保仓库根目录同时包含 `src/`、`public/`、`package-lock.json` 和 `.github/workflows/deploy.yml`。
-2. 在 GitHub 创建空的公开仓库。以下命令适用于新仓库，把示例远程地址替换成自己的实际仓库。
+先在工作分支检查改动。仓库的现有工作流会在合并到 `main` 后构建并发布正式站点。检查 `.github/workflows/deploy.yml` 时请保留原有配置和权限。可以在本地用以下命令预览网页并验证正式域名元数据。
 
 ```bash
-git init -b main
-git add .
-git diff --cached --name-only
-git commit -m "Create bilingual academic homepage"
-git remote add origin https://github.com/USERNAME/USERNAME.github.io.git
-git push -u origin main
+npm ci
+npm run check
+SITE_URL=https://fzu-czs.github.io npm run build
+SITE_URL=https://fzu-czs.github.io npm run verify
+npm run preview
 ```
 
-3. 打开仓库的 **Settings → Pages → Build and deployment → Source**，选 **GitHub Actions**。如果首次推送触发的任务早于设置，在 **Actions → Deploy academic homepage → Run workflow** 手动触发一次。以后推送到 `main` 就会构建和部署。[GitHub Pages 发布源设置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. 工作流成功后，从 **Settings → Pages** 复制公开地址。使用未登录 GitHub 的浏览器无痕窗口打开首页、英文页与成果页，确认可以直接浏览。还可访问 `sitemap.xml` 和 `robots.txt` 检查正式域名。
-
-更新内容时，也可以直接在 GitHub 网页编辑对应的 JSON 文件并提交到 `main`。本地更新可执行下列命令。
-
-```bash
-git add src/data
-git commit -m "Update academic homepage content"
-git push
-```
-
-原始简历应存放在项目目录之外。提交前检查暂存文件列表，仅发布经过筛选的内容和处理后的公开照片。
-
-## 绑定自定义域名
-
-1. 在 GitHub 账号的 **Settings → Pages** 中验证已持有的域名，根据页面给出的值在 DNS 中添加 TXT 记录。
-2. 在仓库 **Settings → Pages → Custom domain** 填写要使用的域名。如果使用 `academic.example.com`，在域名服务商处为 `academic` 创建 CNAME，目标填写 `<用户名>.github.io`。如果使用根域名，按 GitHub 文档配置 A、ALIAS 或 ANAME 记录。
-3. DNS 校验通过后勾选 **Enforce HTTPS**。再次运行部署工作流，让 canonical、站点地图和 Open Graph 数据使用新域名。
-4. 在无痕窗口检查新域名中英文页面，再把新的站点地图地址提交给 Google Search Console 或 Bing Webmaster Tools。GitHub Actions 发布的站点通过 Pages 设置管理域名。[GitHub Pages 自定义域名文档](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+切换中英文时检查成果筛选项、动态分类和锚点是否保留。可用 `/publications/?status=accepted`、`/news/?topic=patent` 及 `/en/research/#microfluidics` 做抽查。确认内容无误后再合并工作分支。若需回退，可在原仓库撤销本次合并。
