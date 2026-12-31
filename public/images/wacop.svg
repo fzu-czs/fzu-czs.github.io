@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="144" height="100" viewBox="0 0 144 100">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#d2f3ef"/><stop offset=".46" stop-color="#f4fffe"/><stop offset="1" stop-color="#c8eee9"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".5" y2="1">
+      <stop stop-color="#6be8d0"/><stop offset="1" stop-color="#0aaf96"/>
+    </linearGradient>
+    <linearGradient id="lagoon" x2=".35" y2="1">
+      <stop stop-color="#79d9f1"/><stop offset="1" stop-color="#148bca"/>
+    </linearGradient>
+    <pattern id="grid" width="12" height="12" x="0" y="8" patternUnits="userSpaceOnUse">
+      <rect x="1.45" y="1.45" width="9.1" height="9.1" rx="1.6" fill="#fff" fill-opacity=".7" stroke="#8acad0" stroke-width=".7"/>
+      <circle cx="6" cy="6" r=".95" fill="#aedcd8"/>
+    </pattern>
+    <rect id="cell" x="1" y="1" width="10" height="10" rx="1.6" stroke="currentColor" stroke-width=".6"/>
+    <g id="block">
+      <use xlink:href="#cell"/><use xlink:href="#cell" x="12"/>
+      <use xlink:href="#cell" y="12"/><use xlink:href="#cell" x="12" y="12"/>
+    </g>
+    <g id="port">
+      <circle r="5.3" fill="white" stroke="currentColor" stroke-width="1.6"/>
+      <circle r="3" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="node">
+      <circle r="2.8" fill="#fff" stroke="currentColor" stroke-width="1.6"/>
+    </g>
+    <path id="route" d="M6 26H13Q18 26 18 31V45Q18 50 23 50H49Q54 50 54 45V31Q54 26 59 26H73Q78 26 78 31V57Q78 62 83 62H109Q114 62 114 57V43Q114 38 119 38H138"/>
+    <path id="route2" d="M6 74H37Q42 74 42 69V67Q42 62 47 62H61Q66 62 66 67V81Q66 86 71 86H97Q102 86 102 81V79Q102 74 107 74H138"/>
+  </defs>
+  <rect width="144" height="100" fill="url(#paper)"/>
+  <rect x="12" y="8" width="120" height="84" fill="url(#grid)"/>
+  <g fill="none" stroke="#8dd2ca" stroke-width=".85">
+    <path d="M0 14H12M132 14H144M0 86H12M132 86H144M18 0V8M126 0V8M18 92V100M126 92V100M0 38H12M0 50H12M0 62H12M132 26H144M132 50H144M132 62H144M66 0V8M66 92V100"/>
+  </g>
+  <g fill="url(#mint)" color="#08a591">
+    <use xlink:href="#block" x="24" y="20"/><use xlink:href="#cell" x="36" y="8"/>
+    <use xlink:href="#block" x="84" y="32"/><use xlink:href="#cell" x="84" y="20"/>
+    <use xlink:href="#cell" x="120" y="56"/>
+  </g>
+  <g fill="url(#lagoon)" color="#1b8eb4">
+    <use xlink:href="#block" x="108" y="8"/><use xlink:href="#cell" x="12" y="56"/><use xlink:href="#cell" x="24" y="56"/>
+    <use xlink:href="#cell" x="72" y="68"/><use xlink:href="#cell" x="84" y="68"/>
+    <use xlink:href="#cell" x="48" y="80"/>
+  </g>
+  <g color="#007d70" fill="none" stroke="white" stroke-width="4.4">
+    <use xlink:href="#route"/><use xlink:href="#route" stroke="currentColor" stroke-width="2.7"/>
+    <use xlink:href="#port" x="7" y="26"/><use xlink:href="#port" x="137" y="38"/>
+    <use xlink:href="#node" x="30" y="50"/><use xlink:href="#node" x="54" y="38"/>
+    <use xlink:href="#node" x="78" y="50"/><use xlink:href="#node" x="102" y="62"/>
+  </g>
+  <g color="#047cb1" fill="none" stroke="white" stroke-width="4.4">
+    <use xlink:href="#route2"/><use xlink:href="#route2" stroke="currentColor" stroke-width="2.7"/>
+    <use xlink:href="#port" x="7" y="74"/><use xlink:href="#port" x="137" y="74"/>
+    <use xlink:href="#node" x="30" y="74"/><use xlink:href="#node" x="54" y="62"/>
+    <use xlink:href="#node" x="90" y="86"/><use xlink:href="#node" x="114" y="74"/>
+  </g>
+</svg>
