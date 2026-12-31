@@ -27,16 +27,47 @@ if (themeButton) {
   preference.addEventListener('change', syncThemeButton)
 }
 
-const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]')
-if (menu) {
-  const summary = menu.querySelector('summary')
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.open) {
-      menu.open = false
-      summary?.focus()
-    }
-  })
-  document.addEventListener('click', event => {
-    if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
+const menus = document.querySelectorAll<HTMLDetailsElement>('[data-menu]')
+const closeOtherMenus = (target: EventTarget | null) => {
+  menus.forEach(menu => {
+    if (menu.open && !(target instanceof Node && menu.contains(target))) menu.open = false
   })
 }
+document.addEventListener('click', event => closeOtherMenus(event.target))
+document.addEventListener('focusin', event => closeOtherMenus(event.target))
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return
+  menus.forEach(menu => {
+    if (!menu.open) return
+    menu.open = false
+    menu.querySelector('summary')?.focus()
+  })
+})
+
+const language = document.querySelector<HTMLAnchorElement>('[data-language-switch]')
+function syncLanguage() {
+  if (!language) return
+  const link = new URL(language.href)
+  link.hash = location.hash
+  language.href = link.href
+}
+syncLanguage()
+window.addEventListener('hashchange', syncLanguage)
+
+document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
+  if (!navigator.clipboard?.writeText) return
+  const feedback = button.querySelector<HTMLElement>('[role="status"]')
+  let hide: number
+  button.hidden = false
+  button.addEventListener('click', async () => {
+    if (!feedback) return
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyEmail ?? '')
+      feedback.textContent = button.dataset.success ?? ''
+    } catch {
+      feedback.textContent = button.dataset.error ?? ''
+    }
+    clearTimeout(hide)
+    hide = window.setTimeout(() => { feedback.textContent = '' }, 2500)
+  })
+})
